@@ -69,7 +69,7 @@ export function pageMetadata({ title, description, path, locale, absolute = fals
   };
 }
 
-/** A page that is not indexed (an unloadable note, the sandbox). It still names the share image, like every page. */
+/** A page that is not indexed (an unloadable note, a thank-you page). It still names the share image, like every page. */
 export function unlistedMetadata({ title, c }: { title: string; c: Content }): Metadata {
   return {
     title,

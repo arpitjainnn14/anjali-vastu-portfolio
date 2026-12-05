@@ -11,8 +11,7 @@ import type { BlogSummary, Fetched } from './sitedesk';
  * still reach them from the HTML map; the XML map leaves them out, since
  * listing a noindex URL there sends Google mixed signals.
  *
- * Left out of both: /booked (a thank-you page), /api, and the dev-only
- * Razorpay sandbox. /book pages appear only once `booking.live` is true.
+ * Left out of both: /booked (a thank-you page) and /api. /book pages appear only once `booking.live` is true.
  *
  * `locale` picks the language: Hindi pages list their `/hi/...` twins, so a
  * visitor reading the Hindi map stays in Hindi. Whether the Hindi pages are in

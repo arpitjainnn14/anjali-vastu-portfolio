@@ -43,13 +43,16 @@ export type Fee = typeof consultationFee;
  * Paying online: one Razorpay Payment Page per service booked online, made in
  * the Razorpay dashboard (Payment Pages), each with the amount fixed at the
  * consultation fee and its redirect set to this site's /booked/<slug>. The
- * site only links to them; no payment code or key runs on our server. The
- * time is agreed afterwards with Anjali on WhatsApp (Cal ID was dropped in
- * Dec 2026). null: not created yet.
+ * site only links to them; the server only checks a payment afterwards
+ * (lib/payments.ts). The time is agreed with Anjali on WhatsApp.
+ *
+ * These are the TEST-mode pages (no real money), matching RAZORPAY_MODE
+ * "test" in wrangler.jsonc. At go-live, swap in the live-mode pages in the
+ * same change that sets RAZORPAY_MODE to "live" and bookingLive to true.
  */
 export const paymentPages: Record<'vedic-astrology' | 'numerology', string | null> = {
-  'vedic-astrology': null,
-  numerology: null,
+  'vedic-astrology': 'https://rzp.io/rzp/CzDHDjr',
+  numerology: 'https://rzp.io/rzp/3QWUKtQ2',
 };
 
 /**

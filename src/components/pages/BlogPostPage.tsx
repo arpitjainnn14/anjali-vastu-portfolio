@@ -55,7 +55,7 @@ export function BlogPostPage({ c, locale, post }: { c: Content; locale: Locale; 
           <span className="t-small text-muted">{blog.publishedLine(blogDate(post.publishedAt, locale), post.category)}</span>
           {/* The HTML is produced by Sitedesk's renderDoc: all text escaped, a fixed set of tags, safe links only. */}
           <div
-            className="t-body flex flex-col gap-5 [&_a]:ink-link [&_a]:text-sindoor [&_blockquote]:m-0 [&_h2]:mt-6 [&_h2]:font-display [&_h2]:text-[28px] [&_h2]:text-ink [&_h3]:mt-4 [&_h3]:font-display [&_h3]:text-[22px] [&_h3]:text-ink [&_li]:ml-6 [&_p]:m-0 [&_ul]:m-0 [&_ul]:list-disc"
+            className="t-body flex flex-col gap-5 [&_a]:ink-link [&_a]:text-cobalt [&_blockquote]:m-0 [&_h2]:mt-6 [&_h2]:font-display [&_h2]:text-[28px] [&_h2]:text-ink [&_h3]:mt-4 [&_h3]:font-display [&_h3]:text-[22px] [&_h3]:text-ink [&_li]:ml-6 [&_p]:m-0 [&_ul]:m-0 [&_ul]:list-disc"
             dangerouslySetInnerHTML={{ __html: post.html }}
           />
           {post.languages.includes(other) && (other === 'en' || hindiLive) && (

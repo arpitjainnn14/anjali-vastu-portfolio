@@ -1,7 +1,9 @@
 import type { Content, Locale } from '@/content';
 import { whatsappHref } from '@/lib/whatsapp';
 import { localePath } from '@/lib/locale-routing';
-import { Kundli } from '@/components/art/Kundli';
+import Image from 'next/image';
+import { SkyWheel } from '@/components/art/SkyWheel';
+import { Star } from '@/components/art/SkyGraphics';
 import { WhatsAppIcon, ArrowRightIcon } from '@/components/ui/Icons';
 import { ButtonLink } from '@/components/ui/Button';
 
@@ -9,21 +11,25 @@ import { ButtonLink } from '@/components/ui/Button';
  * The hero.
  *
  * Load sequence, all CSS so it plays before hydration: the label fades in,
- * the headline rises word by word out of each line's mask, a brush stroke draws under the
- * accent word, the copy and buttons follow, and the kundli draws itself
- * alongside. Under reduced motion everything is simply there.
+ * the headline rises word by word out of each line's mask (the accent word on
+ * its marigold highlight), the copy and buttons follow. Beside it, her
+ * portrait sits in the middle of the sky wheel (art/SkyWheel), which turns
+ * very slowly. Under reduced motion everything is simply there.
  *
  * `--d` sets each element's delay; see `.enter` and `.line-mask` in globals.
  *
- * Phones get their own order. Stacked in source order the kundli — the page's
- * signature image — landed ~1,150px down, below the first screen, so a phone
- * opened on text and buttons alone. Below `lg` the column reorders to label,
- * headline, chart, buttons, then the lead and the quote, and a compact copy of
- * the chart sits in that slot (the large one is the right-hand column on
- * desktop). The kundli has no element ids, so rendering it twice is safe.
+ * Phones get their own order. Stacked in source order the wheel — the page's
+ * signature image — landed below the first screen, so a phone opened on text
+ * and buttons alone. Below `lg` the column reorders to label, headline,
+ * wheel, buttons, then the lead and the quote, and a compact copy of the
+ * wheel sits in that slot (the large one is the right-hand column on
+ * desktop). The wheel has no element ids, so rendering it twice is safe.
  *
- * On scroll (Motion.tsx) the kundli turns as the page leaves it
+ * On scroll (Motion.tsx) the wheel turns as the page leaves it
  * (`data-turn`) and the text column drifts up and fades (`data-drift-out`).
+ *
+ * Under it, her credentials run as one line on a cobalt strip, separated by
+ * the ticker's star rather than boxed.
  */
 
 function delay(seconds: number) {
@@ -63,8 +69,8 @@ export function Hero({ c, locale }: { c: Content; locale: Locale }) {
   const after = accent + WORD_STEP;
 
   return (
-    <section id="top" data-hides-sticky className="relative overflow-hidden pb-12 pt-20 md:pb-24 md:pt-28">
-      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] gap-10 px-6 md:px-20 lg:grid-cols-[minmax(0,1fr)_460px] lg:items-center lg:gap-16">
+    <section id="top" data-hides-sticky className="relative overflow-hidden pt-20 md:pt-28">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] gap-10 px-6 md:px-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:items-center lg:gap-16">
         <div className="flex flex-col gap-6 md:gap-8" data-drift-out>
           <p className="t-small enter order-1 m-0 text-muted lg:order-none">{hero.standfirst}</p>
 
@@ -89,9 +95,9 @@ export function Hero({ c, locale }: { c: Content; locale: Locale }) {
             </span>
           </h1>
 
-          {/* Phone-only chart, under the headline, flush with the text column. */}
-          <div className="order-3 w-full max-w-[300px] py-2 sm:max-w-[360px] lg:hidden" aria-hidden="true" data-turn>
-            <Kundli size={300} className="w-full" />
+          {/* Phone-only wheel, under the headline. */}
+          <div className="order-3 w-full max-w-[340px] self-center py-2 lg:hidden" data-turn>
+            <WheelWithPortrait c={c} />
           </div>
 
           <p className="t-lead enter order-5 m-0 max-w-[40ch] text-body lg:order-none" style={delay(0.45)}>
@@ -118,7 +124,7 @@ export function Hero({ c, locale }: { c: Content; locale: Locale }) {
             {/* Her words, in the language she wrote them in; marked when that isn't the page's. */}
             <blockquote
               lang={hero.proof.lang === locale ? undefined : hero.proof.lang}
-              className="m-0 -indent-[0.42em] font-display text-[17px] italic leading-[1.55] text-ink md:text-[18px]"
+              className="m-0 -indent-[0.42em] text-[17px] leading-[1.55] text-ink md:text-[18px]"
             >
               “{hero.proof.quote}”
             </blockquote>
@@ -130,17 +136,44 @@ export function Hero({ c, locale }: { c: Content; locale: Locale }) {
 
         <div className="relative mx-auto hidden w-full lg:block" data-parallax="-40">
           <div data-turn>
-            <Kundli size={460} className="w-full" />
+            <WheelWithPortrait c={c} priority />
           </div>
         </div>
       </div>
 
-      {/* Her credentials, as a line of text rather than a row of stat boxes. */}
-      <div className="relative z-10 mx-auto mt-10 w-full max-w-[1440px] px-6 md:mt-16 md:px-20">
-        <p className="t-small enter m-0 max-w-[62ch] text-muted" style={delay(0.9)}>
-          {hero.credentials}
+      {/* Her credentials, as one line on a cobalt strip rather than a row of stat boxes. */}
+      <div className="on-band relative z-10 mt-10 bg-band text-on-band md:mt-12">
+        <p className="enter mx-auto m-0 flex w-full max-w-[1440px] flex-wrap items-center gap-x-5 gap-y-2 px-6 py-5 font-display text-[17px] font-semibold md:px-20 md:py-7 md:text-[22px]" style={delay(0.9)}>
+          {hero.credentials.split(' · ').map((part, i) => (
+            <span key={part} className="inline-flex items-center gap-5">
+              {i > 0 && <Star size={14} className="text-marigold-light" />}
+              {part}
+            </span>
+          ))}
         </p>
       </div>
     </section>
+  );
+}
+
+/**
+ * Her portrait, round, in the middle of the sky wheel. The wheel is drawn on a
+ * 600-unit square and the portrait covers its inner 62%, inside the house ring.
+ */
+function WheelWithPortrait({ c, priority = false }: { c: Content; priority?: boolean }) {
+  return (
+    <div className="relative mx-auto aspect-square w-full max-w-[600px]">
+      <SkyWheel className="absolute inset-0" />
+      <div className="absolute left-1/2 top-1/2 aspect-square w-[62%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-[6px] border-card">
+        <Image
+          src={c.about.portrait.src}
+          alt={c.about.portrait.alt}
+          fill
+          priority={priority}
+          sizes="(max-width: 1024px) 220px, 380px"
+          className="object-cover object-[50%_22%]"
+        />
+      </div>
+    </div>
   );
 }

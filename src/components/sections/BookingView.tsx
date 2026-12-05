@@ -84,7 +84,7 @@ export function BookingView({ c, locale, chosen }: { c: Content; locale: Locale;
               />
               <SmartLink
                 href={calUrl(chosen)}
-                className="ink-link mt-4 inline-flex min-h-11 items-center t-small text-sindoor md:min-h-0"
+                className="ink-link mt-4 inline-flex min-h-11 items-center t-small text-cobalt md:min-h-0"
               >
                 {page.openCalendar}
               </SmartLink>
@@ -106,7 +106,7 @@ export function BookingView({ c, locale, chosen }: { c: Content; locale: Locale;
         {/* Has its own WhatsApp link, so the floating one steps aside while this line is on screen. */}
         <p className="t-small m-0 mt-8 text-muted" data-hides-sticky>
           {page.vastuNote}{' '}
-          <SmartLink href={whatsappHref(c, page.vastuMessage)} className="ink-link text-sindoor">
+          <SmartLink href={whatsappHref(c, page.vastuMessage)} className="ink-link text-cobalt">
             {page.vastuLink}
           </SmartLink>
         </p>

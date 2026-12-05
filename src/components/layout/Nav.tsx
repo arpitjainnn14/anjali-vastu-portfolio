@@ -118,13 +118,13 @@ export function Nav() {
         {/* The fill is its own layer, so only its opacity changes. */}
         <div
           aria-hidden="true"
-          className={`absolute inset-0 border-b border-line bg-paper/90 backdrop-blur-[10px] transition-opacity duration-300 ${
+          className={`absolute inset-0 border-b border-line bg-ground/90 backdrop-blur-[10px] transition-opacity duration-300 ${
             scrolled ? 'opacity-100' : 'opacity-0'
           }`}
         />
         <div className="relative mx-auto flex h-16 max-w-[1440px] items-center justify-between px-6 md:h-20 md:px-20">
           <Link href={home} className="group flex min-h-11 items-center gap-3 no-underline md:min-h-0">
-            <KundliMark size={22} className="text-sindoor transition-transform duration-500 group-hover:rotate-90" />
+            <KundliMark size={22} className="text-cobalt transition-transform duration-500 group-hover:rotate-90" />
             <Wordmark className="text-[17px] tracking-[-0.01em] text-ink md:text-[19px]" />
           </Link>
 
@@ -172,7 +172,7 @@ export function Nav() {
           role="dialog"
           aria-modal="true"
           aria-label={nav.labels.menu}
-          className="fixed inset-0 z-50 overflow-y-auto bg-paper lg:hidden"
+          className="fixed inset-0 z-50 overflow-y-auto bg-ground lg:hidden"
         >
           <div className="flex min-h-full flex-col px-6 pb-10">
             <div className="flex h-16 items-center justify-between">
@@ -181,7 +181,7 @@ export function Nav() {
                 onClick={() => setOpen(false)}
                 className="flex min-h-11 items-center gap-3 no-underline"
               >
-                <KundliMark size={22} className="text-sindoor" />
+                <KundliMark size={22} className="text-cobalt" />
                 <Wordmark className="text-[17px] text-ink" />
               </Link>
               <button
@@ -202,7 +202,7 @@ export function Nav() {
 
             <LanguageToggle
               onNavigate={() => setOpen(false)}
-              className="mt-6 inline-flex min-h-11 items-center self-start t-small font-semibold text-sindoor no-underline"
+              className="mt-6 inline-flex min-h-11 items-center self-start t-small font-semibold text-cobalt no-underline"
             />
 
             <nav className="mt-10 flex flex-col border-t border-line-strong" aria-label={nav.labels.main}>

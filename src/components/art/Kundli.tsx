@@ -68,7 +68,7 @@ export function Kundli({ className = '', size = 460 }: { className?: string; siz
       {/* The printed border: a second square, offset, as on almanac pages. */}
       <rect
         x="-14" y="-14" width="428" height="428"
-        fill="none" stroke="var(--color-haldi)" strokeWidth="0.8"
+        fill="none" stroke="var(--color-marigold)" strokeWidth="0.8"
         pathLength={1} className="ink-line" style={{ '--d': '0s' } as React.CSSProperties}
       />
 
@@ -79,7 +79,7 @@ export function Kundli({ className = '', size = 460 }: { className?: string; siz
           key={line.d}
           d={line.d}
           fill="none"
-          stroke={line.strong ? 'var(--color-ink)' : 'var(--color-haldi)'}
+          stroke={line.strong ? 'var(--color-ink)' : 'var(--color-marigold)'}
           strokeWidth={line.strong ? 1.4 : 1.1}
           strokeLinejoin="round"
           pathLength={1}
@@ -89,7 +89,7 @@ export function Kundli({ className = '', size = 460 }: { className?: string; siz
       ))}
 
       {/* The lagna, marked the way astrologers do: a small stroke in the top house. */}
-      <circle cx="200" cy="30" r="4" fill="var(--color-sindoor)" className="planet lagna-dot" style={{ '--d': '1.5s' } as React.CSSProperties} />
+      <circle cx="200" cy="30" r="4" fill="var(--color-cobalt)" className="planet lagna-dot" style={{ '--d': '1.5s' } as React.CSSProperties} />
 
       <g
         fontFamily="var(--font-body)"
@@ -114,7 +114,7 @@ export function Kundli({ className = '', size = 460 }: { className?: string; siz
       <g
         fontFamily="var(--font-deva)"
         fontSize="22"
-        fill="var(--color-sindoor)"
+        fill="var(--color-cobalt)"
         textAnchor="middle"
         dominantBaseline="central"
       >

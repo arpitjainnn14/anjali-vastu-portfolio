@@ -31,7 +31,7 @@ export function WhatHappensNext({ c }: { c: Content }) {
         <ol className="m-0 mt-12 grid list-none gap-10 p-0 md:mt-16 md:grid-cols-2 md:gap-12 lg:grid-cols-4" data-reveal-group>
           {steps.map((step, i) => (
             <li key={step.title} className="flex flex-col gap-3 border-t border-line-strong pt-5" data-reveal-item>
-              <span className="font-display text-[22px] italic text-sindoor md:text-[26px]">{i + 1}</span>
+              <span className="font-display text-[26px] font-extrabold text-cobalt md:text-[34px]">{i + 1}</span>
               <h3 className="t-h3 m-0 text-ink">{step.title}</h3>
               <p className="t-small m-0">{step.body}</p>
             </li>

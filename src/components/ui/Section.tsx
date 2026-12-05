@@ -5,7 +5,7 @@
  * 1280 content width inside a 1440 frame.
  *
  * The mobile padding is what separates one section from the next. The page
- * alternates paper / deep / night bands already; at 64px they ran together into
+ * alternates white / warm / cobalt bands already; at 64px they ran together into
  * one scroll, and the fix people reach for — a rule or a mark at every join —
  * is the decorative formula the audit stripped out. Space does it instead.
  *
@@ -15,18 +15,18 @@
  * README.
  */
 
-type Tone = 'paper' | 'deep' | 'night';
+type Tone = 'ground' | 'warm' | 'band';
 
 const TONES: Record<Tone, string> = {
-  paper: '',
-  deep: 'bg-paper-deep',
-  night: 'on-night bg-night text-cream-muted',
+  ground: '',
+  warm: 'bg-warm',
+  band: 'on-band bg-band text-on-band-muted',
 };
 
 export function Section({
   id,
   className = '',
-  tone = 'paper',
+  tone = 'ground',
   children,
   ...rest
 }: {
@@ -62,7 +62,7 @@ export function Container({
 
 /**
  * Renders a heading string, setting any word wrapped in *asterisks* as the
- * italic accent. Keeps the emphasis in content without putting markup there.
+ * marigold-highlighted accent. Keeps the emphasis in content without putting markup there.
  *
  * `data-space-after` marks an accent followed by a space, so the Hindi
  * spacing fix in globals.css applies there and not before "?" or "।".
@@ -108,7 +108,7 @@ export function SectionHeader({
       className={`grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-20 ${className}`}
       data-reveal
     >
-      <Heading className="t-h2 m-0 max-w-[16ch] text-balance text-ink in-[.on-night]:text-cream">
+      <Heading className="t-h2 m-0 max-w-[16ch] text-balance text-ink in-[.on-band]:text-on-band">
         <Accented text={heading} />
       </Heading>
       {lead && <p className="t-body m-0 max-w-[46ch] lg:pb-2">{lead}</p>}

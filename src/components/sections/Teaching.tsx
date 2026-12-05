@@ -24,7 +24,7 @@ export function Teaching({ c, heading = 'h2' }: { c: Content; heading?: 'h1' | '
     .filter((track) => track.covers !== null);
 
   return (
-    <Section id="teaching" tone="deep">
+    <Section id="teaching" tone="warm">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-start lg:gap-24">
           <div className="flex flex-col gap-6" data-reveal-group>
@@ -56,7 +56,7 @@ export function Teaching({ c, heading = 'h2' }: { c: Content; heading?: 'h1' | '
                   const Icon = serviceIcons[track.icon as ServiceIconKey];
                   return (
                     <div key={track.slug} className="flex gap-5 border-t border-line-strong pt-5">
-                      <Icon size={26} className="shrink-0 text-haldi" />
+                      <Icon size={26} className="shrink-0 text-cobalt" />
                       <div className="flex flex-col gap-1.5">
                         <h3 className="t-h3 m-0 text-ink">{track.name}</h3>
                         <p className="t-small m-0">{track.covers}</p>
@@ -71,7 +71,7 @@ export function Teaching({ c, heading = 'h2' }: { c: Content; heading?: 'h1' | '
 
           {spec.length > 0 && (
             <div className="relative border border-line-strong bg-card p-5 md:p-9" data-reveal>
-              <KundliMark size={28} className="absolute right-6 top-6 text-haldi md:right-9 md:top-9" />
+              <KundliMark size={28} className="absolute right-6 top-6 text-cobalt md:right-9 md:top-9" />
               <span className="font-display text-[19px] text-ink">{teaching.specHeading}</span>
               <dl className="m-0 mt-6 flex flex-col">
                 {spec.map((row) => (

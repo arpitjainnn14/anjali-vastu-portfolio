@@ -28,7 +28,7 @@ export function Faq({ c }: { c: Content }) {
                   <span className="font-display text-[20px] leading-[1.3] text-ink md:text-[23px]">{item.q}</span>
                   <svg
                     width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"
-                    className="shrink-0 text-sindoor"
+                    className="shrink-0 text-cobalt"
                   >
                     <path d="M1 9h16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                     <path className="plus-v" d="M9 1v16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />

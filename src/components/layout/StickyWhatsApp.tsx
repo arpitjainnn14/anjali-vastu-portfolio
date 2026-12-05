@@ -62,9 +62,9 @@ export function StickyWhatsApp() {
       tabIndex={visible ? undefined : -1}
       className={
         'fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-30 inline-flex h-14 w-14 items-center justify-center ' +
-        'rounded-full bg-sindoor text-card no-underline ' +
+        'rounded-full bg-cobalt text-card no-underline ' +
         'shadow-[0_10px_30px_rgba(35,28,22,.28)] transition-[opacity,transform,background-color] duration-300 ease-out ' +
-        'hover:bg-sindoor-deep motion-reduce:transition-none lg:hidden ' +
+        'hover:bg-cobalt-deep motion-reduce:transition-none lg:hidden ' +
         (visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0')
       }
     >

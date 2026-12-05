@@ -21,14 +21,14 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
  *                         never takes over the wheel.
  *   [data-turn]           the hero kundli turns and shrinks as it scrolls away.
  *   [data-drift-out]      the hero text drifts up and fades as it scrolls away.
- *   h1/h2 .accent         the inked underline draws in when the heading enters
- *                         (not the hero's, which has its own brush stroke).
+ *   h1/h2 .accent         the marigold highlight sweeps in behind the word
+ *                         when the heading enters (not the hero's).
  *   [data-unveil]         a portrait frame opens from the bottom, the photo
  *                         settling from a slight zoom.
  *   [data-magnetic]       buttons lean toward a mouse pointer (Button.tsx).
  *   [data-ease-open]      a <details> eases open and shut instead of jumping.
- *   [data-band]           the testimonials band: the page darkens into it from
- *                         paper and it widens to the screen edges as it arrives.
+ *   [data-band]           the testimonials band: the page turns cobalt into it from
+ *                         white and it widens to the screen edges as it arrives.
  *   [data-scroll-boost]   the testimonial rail drifts faster while the page
  *                         is being scrolled, then settles back.
  *
@@ -138,15 +138,15 @@ function hero() {
   });
 }
 
-/** Heading underlines draw in; portraits are unveiled. Both played once. */
+/** Heading highlights sweep in; portraits are unveiled. Both played once. */
 function ink() {
   gsap.utils.toArray<HTMLElement>(':is(h1, h2) .accent').forEach((accent) => {
     if (accent.closest('#top')) return;
     gsap.fromTo(
       accent,
-      { backgroundSize: '0% 0.16em' },
+      { backgroundSize: '0% 100%' },
       {
-        backgroundSize: '100% 0.16em',
+        backgroundSize: '100% 100%',
         duration: 1.1,
         ease: 'power2.inOut',
         scrollTrigger: { trigger: accent, start: 'top 85%', once: true },
@@ -246,7 +246,7 @@ function band(): () => void {
     }
     gsap.fromTo(
       band,
-      { clipPath: 'inset(0 5% round 28px)' },
+      { clipPath: 'inset(0 5% round 0px)' },
       { clipPath: 'inset(0 0% round 0px)', ease: 'none', scrollTrigger: arrive },
     );
 
@@ -317,10 +317,10 @@ function stage(stack: HTMLElement, motion: boolean): () => void {
   if (panel) {
     gsap.fromTo(
       panel,
-      { scale: 0.72, borderRadius: 40 },
+      { scale: 0.72, borderRadius: 0 },
       {
         scale: 1,
-        borderRadius: 20,
+        borderRadius: 0,
         ease: 'none',
         scrollTrigger: { trigger: stack, start: 'top bottom', end: 'top top', scrub: 0.6 },
       },

@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import { Kundli } from './Kundli';
+import { LoShu, VastuCompass } from './SkyGraphics';
 
 /**
  * The scenery behind each service on the services stage: the kundli
- * for Vedic astrology, a photograph for numerology and for Vastu.
+ * for Vedic astrology; for numerology and Vastu a photograph with that
+ * service's drawing on it (the Lo Shu square, the Vastu compass).
  *
  * Decorative throughout (aria-hidden, empty alt); the service card carries the words.
  */
@@ -31,7 +33,11 @@ export function ServiceScene({ icon }: { icon: string }) {
     return (
       <div className="absolute inset-0">
         <Image src={photo} alt="" fill sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-night/30" />
+        <div className="absolute inset-0 bg-band/30" />
+        {/* The service's drawing, pinned to the photograph like a label: above the card on phones, bottom left on desktop. */}
+        <div className="absolute left-5 top-[84px] w-[132px] md:w-[170px] lg:bottom-10 lg:left-10 lg:top-auto lg:w-[200px]">
+          {icon === 'grid' ? <LoShu /> : <VastuCompass className="block h-auto w-full" />}
+        </div>
       </div>
     );
   }

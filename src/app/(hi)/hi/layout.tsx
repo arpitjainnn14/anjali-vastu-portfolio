@@ -3,7 +3,7 @@ import { Mukta } from 'next/font/google';
 import { getContent } from '@/content';
 import { SiteBody } from '@/components/layout/SiteBody';
 import { siteUrl } from '@/lib/site-url';
-import { fraunces, hanken, tiroDeva } from '../../fonts';
+import { bricolage, hind, tiroDeva } from '../../fonts';
 import '../../globals.css';
 
 /**
@@ -11,7 +11,7 @@ import '../../globals.css';
  * app/(en)/layout.tsx; see there for why there are two.
  *
  * Hindi text is set in Tiro Devanagari Hindi (headings) and Mukta (body),
- * with Fraunces and Hanken kept for the English words and the business name
+ * with Bricolage Grotesque and Hind kept for the English words and the business name
  * that run through it. globals.css puts the Devanagari faces behind the Latin
  * ones on `:lang(hi)`, so each script picks up its own font.
  */
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#F7F1E6',
+  themeColor: '#FFFFFF',
   colorScheme: 'light',
 };
 
@@ -54,9 +54,9 @@ export default function HindiRootLayout({ children }: { children: React.ReactNod
     <html
       lang="hi"
       data-scroll-behavior="smooth"
-      className={`${fraunces.variable} ${hanken.variable} ${tiroDeva.variable} ${mukta.variable}`}
+      className={`${bricolage.variable} ${hind.variable} ${tiroDeva.variable} ${mukta.variable}`}
     >
-      <body className="bg-paper font-body text-body antialiased">
+      <body className="bg-ground font-body text-body antialiased">
         <SiteBody c={c} locale="hi">
           {children}
         </SiteBody>

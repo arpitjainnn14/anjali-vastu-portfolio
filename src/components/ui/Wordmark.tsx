@@ -11,7 +11,7 @@ import { brandLines } from '@/content/shared';
  */
 export function Wordmark({ className = '' }: { className?: string }) {
   return (
-    <span className={`flex flex-col font-display leading-[1.05] ${className}`}>
+    <span className={`flex flex-col font-display font-extrabold leading-[1.02] tracking-[-0.025em] ${className}`}>
       {brandLines.map((line) => (
         <span key={line}>{line}</span>
       ))}

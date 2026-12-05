@@ -114,7 +114,7 @@ export function ServicePicker({ showIntro = true }: { showIntro?: boolean }) {
               <StepDiamond
                 key={q.id}
                 className={`transition-colors duration-300 ${
-                  i < step ? 'text-sindoor' : 'text-line-strong'
+                  i < step ? 'text-cobalt' : 'text-line-strong'
                 }`}
               />
             ))}
@@ -150,12 +150,12 @@ export function ServicePicker({ showIntro = true }: { showIntro?: boolean }) {
                   key={option.label}
                   type="button"
                   onClick={() => choose(i)}
-                  className="group -mx-2 flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-4 border-b border-line bg-transparent px-2 py-3.5 text-left transition-colors duration-200 hover:bg-sindoor-soft"
+                  className="group -mx-2 flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-4 border-b border-line bg-transparent px-2 py-3.5 text-left transition-colors duration-200 hover:bg-cobalt-soft"
                 >
                   <span className="t-body text-ink">{option.label}</span>
                   <ArrowRightIcon
                     size={16}
-                    className="nudge shrink-0 text-line-strong transition-colors duration-200 group-hover:text-sindoor"
+                    className="nudge shrink-0 text-line-strong transition-colors duration-200 group-hover:text-cobalt"
                   />
                 </button>
               ))}
@@ -177,7 +177,7 @@ export function ServicePicker({ showIntro = true }: { showIntro?: boolean }) {
           <div className="enter flex flex-col gap-5" role="status">
             <div className="flex flex-col gap-3 border-t border-line pt-6">
               <h4 className="t-h3 m-0 flex items-center gap-3 text-ink">
-                <Icon size={28} strokeWidth={1.4} className="shrink-0 text-haldi" />
+                <Icon size={28} strokeWidth={1.4} className="shrink-0 text-cobalt" />
                 {service.name}
               </h4>
               <p className="t-body m-0 max-w-[52ch]">{picker.because[result!]}</p>
@@ -192,7 +192,7 @@ export function ServicePicker({ showIntro = true }: { showIntro?: boolean }) {
 
               <Link
                 href={localePath(locale, `/services/${service.slug}`)}
-                className="group inline-flex min-h-11 items-center gap-2 text-[15.5px] font-semibold text-sindoor no-underline"
+                className="group inline-flex min-h-11 items-center gap-2 text-[15.5px] font-semibold text-cobalt no-underline"
               >
                 {picker.labels.readMore}
                 <ArrowRightIcon size={15} className="nudge" />

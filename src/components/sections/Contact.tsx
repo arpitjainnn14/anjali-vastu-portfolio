@@ -1,6 +1,7 @@
 import type { Content } from '@/content';
 import { whatsappHref } from '@/lib/whatsapp';
 import { Section, Container, Accented } from '@/components/ui/Section';
+import { SunRays } from '@/components/art/SkyGraphics';
 import { Seal } from '@/components/art/Seal';
 import { WhatsAppIcon } from '@/components/ui/Icons';
 import { ButtonLink } from '@/components/ui/Button';
@@ -47,7 +48,8 @@ export function Contact({
   const formHeadingClass = standalone ? 't-h2' : 't-h3';
 
   return (
-    <Section id="contact" tone="deep" data-hides-sticky>
+    <Section id="contact" tone="warm" data-hides-sticky>
+      <SunRays className="pointer-events-none absolute -right-52 -top-64 w-[420px] text-marigold opacity-50 md:-right-64 md:-top-[25rem] md:w-[640px]" />
       <Container>
         <div className="grid gap-10 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] xl:gap-24">
           <div className="flex flex-col gap-6">
@@ -85,7 +87,7 @@ export function Contact({
                           href={href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="ink-link inline-flex min-h-11 items-center gap-1.5 t-small text-sindoor md:min-h-0"
+                          className="ink-link inline-flex min-h-11 items-center gap-1.5 t-small text-cobalt md:min-h-0"
                         >
                           {detail.link.label}
                           <ExternalArrow />

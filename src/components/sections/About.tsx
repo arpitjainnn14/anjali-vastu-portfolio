@@ -26,13 +26,13 @@ export function About({ c, heading = 'h2' }: { c: Content; heading?: 'h1' | 'h2'
       <Container>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-24">
           {/*
-            Portrait, mounted like a print: a paper margin inside a hairline,
-            with a turmeric corner block offset behind it.
+            Portrait, framed in a 2px ink rule with a marigold block offset
+            behind it, the same frame as the service cards.
           */}
           <figure className="relative m-0 self-start" data-reveal>
             <div className="relative" data-parallax="-24">
-              <div aria-hidden="true" className="absolute -bottom-4 -right-4 h-2/3 w-2/3 bg-haldi-soft md:-bottom-6 md:-right-6" />
-              <div className="relative border border-line-strong bg-card p-2.5 md:p-3" data-unveil>
+              <div aria-hidden="true" className="absolute -bottom-4 -right-4 h-2/3 w-2/3 bg-marigold md:-bottom-6 md:-right-6" />
+              <div className="relative border-2 border-ink bg-card p-2.5 md:p-3" data-unveil>
                 <Image
                   src={about.portrait.src}
                   alt={about.portrait.alt}

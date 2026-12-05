@@ -79,7 +79,7 @@ export function ServicePage({ c, locale, service }: { c: Content; locale: Locale
           <div className="flex flex-col gap-5" data-reveal-group>
             <p className="t-small m-0 text-muted" data-reveal-item>{service.question}</p>
             <h1 className="t-h1 m-0 flex items-center gap-4 text-ink" data-reveal-item>
-              <Icon size={44} strokeWidth={1.2} className="shrink-0 text-haldi" />
+              <Icon size={44} strokeWidth={1.2} className="shrink-0 text-cobalt" />
               {service.heading}
             </h1>
             <p className="t-lead m-0 max-w-[48ch]" data-reveal-item>{service.intro}</p>
@@ -114,7 +114,7 @@ export function ServicePage({ c, locale, service }: { c: Content; locale: Locale
             {cta.kind === 'book' && (
               <SmartLink
                 href={whatsappHref(c, c.whatsappMessages.service(service.name))}
-                className="group inline-flex min-h-11 items-center justify-center gap-2 t-small font-semibold text-sindoor no-underline md:min-h-0"
+                className="group inline-flex min-h-11 items-center justify-center gap-2 t-small font-semibold text-cobalt no-underline md:min-h-0"
               >
                 {c.booking.unsureLink}
                 <ArrowRightIcon size={15} className="nudge" />
@@ -159,7 +159,7 @@ export function ServicePage({ c, locale, service }: { c: Content; locale: Locale
                 <ol className="m-0 grid list-none grid-cols-[44px_1fr] gap-x-5 p-0 md:grid-cols-[56px_1fr]">
                   {steps.map((step, i) => (
                     <li key={step.title} className="contents">
-                      <span className="font-display text-[22px] italic text-sindoor md:text-[26px]">
+                      <span className="font-display text-[26px] font-extrabold text-cobalt md:text-[34px]">
                         {i + 1}
                       </span>
                       <div
@@ -207,7 +207,7 @@ export function ServicePage({ c, locale, service }: { c: Content; locale: Locale
                   </span>
                   <span className="t-small text-muted">{other.question}</span>
                 </span>
-                <ArrowRightIcon size={20} className="nudge shrink-0 text-sindoor" />
+                <ArrowRightIcon size={20} className="nudge shrink-0 text-cobalt" />
               </Link>
             ))}
           </div>

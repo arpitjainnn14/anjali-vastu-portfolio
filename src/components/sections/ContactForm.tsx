@@ -116,7 +116,7 @@ export function ContactForm() {
           href={whatsappHref(c)}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex min-h-11 items-center gap-2 self-start text-[16px] font-semibold text-sindoor no-underline hover:text-sindoor-deep"
+          className="group inline-flex min-h-11 items-center gap-2 self-start text-[16px] font-semibold text-cobalt no-underline hover:text-cobalt-deep"
         >
           {form.states.success.cta}
           <ArrowRightIcon size={15} className="nudge" />
@@ -203,7 +203,7 @@ export function ContactForm() {
           aside={
             <Link
               href={localePath(locale, '/privacy')}
-              className="ink-link inline-flex min-h-11 items-center t-small text-sindoor md:min-h-0"
+              className="ink-link inline-flex min-h-11 items-center t-small text-cobalt md:min-h-0"
             >
               {form.consentLinkLabel}
             </Link>
@@ -213,7 +213,7 @@ export function ContactForm() {
         </CheckboxField>
 
         {status === 'error' && (
-          <div role="alert" className="flex gap-2.5 text-sindoor">
+          <div role="alert" className="flex gap-2.5 text-cobalt">
             <AlertIcon size={18} className="mt-0.5 shrink-0" />
             <span className="t-small text-body">
               <span className="font-semibold text-ink">{form.states.error.heading}{c.site.fullStop}</span>{' '}
@@ -223,7 +223,7 @@ export function ContactForm() {
         )}
 
         {status === 'rateLimited' && (
-          <div role="alert" className="flex gap-2.5 text-sindoor">
+          <div role="alert" className="flex gap-2.5 text-cobalt">
             <AlertIcon size={18} className="mt-0.5 shrink-0" />
             <span className="t-small text-body">
               <span className="font-semibold text-ink">{form.states.rateLimited.heading}{c.site.fullStop}</span>{' '}

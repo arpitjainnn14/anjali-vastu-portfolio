@@ -1,48 +1,52 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   "Panchang" — the look of a printed almanac and a hand-drawn kundli.
+   "Modern Jyotish" — a bright, graphic sky chart.
 
-   Warm paper, iron-gall ink, sindoor red for the one thing to press, turmeric
-   for linework. One night band (testimonials, footer) for contrast.
+   White ground, ink type, cobalt for the one thing to press, marigold for the
+   sun: highlights, discs and linework. One cobalt band (testimonials, footer)
+   for contrast. The graphics (components/art) are drawn from the subject
+   itself: the nakshatra wheel, the grahas, the kundli, the Lo Shu square, the
+   Vastu compass, the moon's phases.
 
-   Contrast, measured against paper (#F7F1E6):
-     ink 15.1:1 · body 11.0:1 · muted 5.4:1 · sindoor 6.3:1
-   and against night (#1D1812):
-     cream 15.6:1 · cream-muted 8.1:1 · haldi-light 8.9:1
-   Haldi (#C98A1E) is 2.6:1 on paper: linework and ornament only, never text.
+   Contrast, measured against ground (#FFFFFF) and warm (#FFF4E2):
+     ink 18.1 / 16.7 · body 12.5 / 11.5 · muted 6.7 / 6.2 · cobalt 8.6 / 7.9
+   and against the cobalt band (#1F3BC0):
+     on-band 8.6:1 · on-band-muted 6.2:1 · marigold-light 5.4:1
+   Ink on marigold is 8.8:1. Marigold (#FF9F1C) is 2.1:1 on white: fills,
+   highlights and linework only, never text on a light ground.
    --------------------------------------------------------------------------- */
 
 @theme {
-  --color-paper: #F7F1E6;       /* page */
-  --color-paper-deep: #EFE5D3;  /* alternating band */
-  --color-card: #FCF8F1;        /* cards, inputs */
-  --color-line: #E2D5BF;        /* hairlines */
-  --color-line-strong: #CBB894; /* input borders, dividers that must be seen */
+  --color-ground: #FFFFFF;      /* page */
+  --color-warm: #FFF4E2;        /* alternating band, the wheel's disc */
+  --color-card: #FFFFFF;        /* cards, inputs */
+  --color-line: #E3E1DA;        /* hairlines */
+  --color-line-strong: #8E92A6; /* input borders, dividers that must be seen */
 
-  --color-ink: #231C16;         /* headings */
-  --color-body: #3F362E;        /* body copy */
-  --color-muted: #6C6053;       /* captions, labels */
+  --color-ink: #121524;         /* headings, and the 2px rules */
+  --color-body: #2E3348;        /* body copy */
+  --color-muted: #555B73;       /* captions, labels */
 
-  --color-sindoor: #A5341C;       /* the primary action, accent words */
-  --color-sindoor-deep: #86270F;  /* hover / pressed */
-  --color-sindoor-soft: #F6E4DC;  /* tint: hovered choices */
-  --color-haldi: #C98A1E;         /* chart linework, ornament */
-  --color-haldi-soft: #F2E2BC;
+  --color-cobalt: #1F3BC0;        /* the primary action, links */
+  --color-cobalt-deep: #152A8C;   /* hover / pressed */
+  --color-cobalt-soft: #E8ECFB;   /* tint: hovered choices */
+  --color-marigold: #FF9F1C;      /* the sun: highlight, discs, linework */
+  --color-marigold-soft: #FFE2B3;
 
-  --color-night: #1D1812;
-  --color-night-card: #29221A;
-  --color-night-line: #3F3529;
-  --color-cream: #F4EBDD;
-  --color-cream-muted: #B8AA95;
-  --color-haldi-light: #E6B75E;
+  --color-band: #1F3BC0;
+  --color-band-card: #2A47CC;
+  --color-band-line: #4D63D6;
+  --color-on-band: #FFFFFF;
+  --color-on-band-muted: #D3DAFA;
+  --color-marigold-light: #FFC266;
 
-  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
-  --font-body: var(--font-hanken), "Helvetica Neue", Helvetica, sans-serif;
+  --font-display: var(--font-bricolage), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-hind), "Helvetica Neue", Helvetica, sans-serif;
   --font-deva: var(--font-tiro-deva), var(--font-display);
 
-  --radius-control: 999px;
-  --radius-card: 6px;
+  --radius-control: 0px;
+  --radius-card: 0px;
 
   --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -53,67 +57,53 @@
  * falls through to Tiro Devanagari Hindi in headings and Mukta in body text.
  */
 html:lang(hi) {
-  --font-display: var(--font-fraunces), var(--font-tiro-deva), "Iowan Old Style", Georgia, serif;
-  --font-body: var(--font-hanken), var(--font-mukta), "Helvetica Neue", Helvetica, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-tiro-deva), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-hind), var(--font-mukta), "Helvetica Neue", Helvetica, sans-serif;
 }
 
 /* ---------------------------------------------------------------------------
    Type scale. Mobile floor, desktop ceiling at 768px.
-   Fraunces carries the headings at its "soft" setting, which rounds the
-   serifs just enough to feel written rather than typeset.
+   Bricolage Grotesque at its heaviest for headings, set tight; the optical
+   size axis follows the font size on its own.
    --------------------------------------------------------------------------- */
 
 @layer components {
   .t-display {
     font-family: var(--font-display);
-    font-weight: 380;
-    /* Fluid on phones: "Astrology that gives you" holds one line from 360px up. */
-    font-size: clamp(30px, 8.7vw, 40px);
-    line-height: 1.06;
-    letter-spacing: -0.022em;
-    font-variation-settings: "SOFT" 60, "opsz" 144;
+    font-weight: 800;
+    font-size: clamp(38px, 11vw, 48px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
   }
   .t-h1 {
     font-family: var(--font-display);
-    font-weight: 400;
-    font-size: 36px;
-    line-height: 1.08;
-    letter-spacing: -0.018em;
-    font-variation-settings: "SOFT" 60, "opsz" 120;
+    font-weight: 800;
+    font-size: 38px;
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
   .t-h2 {
     font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(24px, 6.7vw, 28px);
-    line-height: 1.12;
-    letter-spacing: -0.015em;
-    font-variation-settings: "SOFT" 60, "opsz" 96;
+    font-weight: 800;
+    font-size: clamp(30px, 8.4vw, 36px);
+    line-height: 1;
+    letter-spacing: -0.032em;
   }
   .t-h3 {
     font-family: var(--font-display);
-    font-weight: 450;
-    font-size: 18px;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    font-variation-settings: "SOFT" 50, "opsz" 36;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
   }
-  /*
-   * Phone sizes.
-   *
-   * Measured against the desktop scale, every phone size was ~3x larger as a
-   * share of the viewport (body 41 per 1000px of width against desktop's 12.5),
-   * and the scale itself was compressed: h3 at 24px sat nearer h2 (32) than
-   * body (16), so a card title read almost as loud as a section heading and
-   * nothing receded.
-   *
-   * Body stays at 16px — reading distance sets that, not the viewport — and the
-   * display size is already the one that works. The middle of the scale comes
-   * down instead, which is what lets the headings lead again. Desktop sizes in
-   * the 768px block below are unchanged.
-   */
+  /* Hindi headings: Devanagari needs air for its matras, and no negative tracking. */
+  html:lang(hi) :is(.t-display, .t-h1, .t-h2, .t-h3) {
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
   .t-lead {
-    font-size: 16.5px;
-    line-height: 1.58;
+    font-size: 17px;
+    line-height: 1.55;
   }
   .t-body {
     font-size: 16px;
@@ -129,20 +119,19 @@ html:lang(hi) {
   }
   /*
    * The opening paragraph of a long run, a size up from body. Phones only:
-   * it gives a section of solid text somewhere to start from, which is what
-   * stops three paragraphs reading as one screen-high block. The desktop
+   * it gives a section of solid text somewhere to start from. The desktop
    * column is short enough not to need it, so there it matches body exactly.
    */
   .t-open {
-    font-size: 16.5px;
+    font-size: 17px;
     line-height: 1.58;
   }
   @media (min-width: 768px) {
-    .t-display { font-size: 84px; }
-    .t-h1 { font-size: 64px; }
-    .t-h2 { font-size: 52px; }
-    .t-h3 { font-size: 28px; }
-    .t-lead { font-size: 21px; }
+    .t-display { font-size: clamp(64px, 7.2vw, 104px); }
+    .t-h1 { font-size: 72px; }
+    .t-h2 { font-size: 64px; }
+    .t-h3 { font-size: 30px; }
+    .t-lead { font-size: 20px; }
     .t-body { font-size: 18px; }
     .t-small { font-size: 15.5px; }
     .t-caption { font-size: 13.5px; }
@@ -150,39 +139,22 @@ html:lang(hi) {
   }
 
   /*
-   * The accent word: italic, sindoor, with a hand-inked stroke under it.
-   *
-   * The stroke is an SVG background rather than text-decoration, so it keeps
-   * the drawn wobble of the kundli's linework instead of the perfectly
-   * straight rule a browser underline gives. `box-decoration-break: clone`
-   * redraws it per line, so a two-word accent that wraps still gets one
-   * stroke under each line.
+   * The accent word: a block of marigold behind ink, like a highlighter on a
+   * printed chart. A gradient rather than a colour so Motion.tsx can sweep it
+   * in (background-size). `box-decoration-break: clone` gives each line of a wrapped
+   * accent its own block. Ink on marigold is 8.8:1.
    */
   .accent {
-    font-style: italic;
-    color: var(--color-sindoor);
-    font-variation-settings: "SOFT" 100, "opsz" 144;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2.5 7.2 C 30 3.1, 66 2.5, 117.5 5.6' fill='none' stroke='%23C98A1E' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: left 100%;
-    background-size: 100% 0.16em;
-    padding-bottom: 0.1em;
+    font-style: normal;
+    color: var(--color-ink);
+    background: linear-gradient(var(--color-marigold), var(--color-marigold)) no-repeat 0 0 / 100% 100%;
+    padding: 0 0.12em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
-  /* On the night band the stroke lifts to the lighter gold, as the text does. */
-  .on-night .accent {
-    color: var(--color-haldi-light);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2.5 7.2 C 30 3.1, 66 2.5, 117.5 5.6' fill='none' stroke='%23E6B75E' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E");
-  }
-  /*
-   * Tiro Devanagari has no italic, so the browser slants it, and the slanted
-   * last letter leans into the space after it ("सीधाजवाब"). A little margin
-   * gives the space back. Hindi pages only, and only where a space follows
-   * (see `Accented`): before "?" or "।" the margin would open a gap.
-   */
-  html:lang(hi) .accent[data-space-after] {
-    margin-right: 0.14em;
+  /* On the cobalt band it keeps ink on marigold, which reads there as well. */
+  .on-band .accent {
+    color: var(--color-ink);
   }
 }
 
@@ -231,39 +203,25 @@ html.lenis body {
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-ground);
   color: var(--color-body);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/*
- * Paper. Two very faint warm washes rather than a noise filter: noise costs a
- * full-page repaint on scroll, gradients cost nothing.
- */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(1200px 700px at 85% -10%, rgba(201, 138, 30, 0.10), transparent 60%),
-    radial-gradient(900px 600px at -10% 110%, rgba(165, 52, 28, 0.06), transparent 60%);
-}
 
 ::selection {
-  background: var(--color-sindoor);
+  background: var(--color-cobalt);
   color: var(--color-card);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-sindoor);
+  outline: 2px solid var(--color-cobalt);
   outline-offset: 3px;
 }
-.on-night :focus-visible {
-  outline-color: var(--color-haldi-light);
+.on-band :focus-visible {
+  outline-color: var(--color-marigold-light);
 }
 
 /* ---------------------------------------------------------------------------
@@ -358,7 +316,7 @@ body::before {
   right: 0;
   bottom: -5px;
   height: 1.5px;
-  background: var(--color-sindoor);
+  background: var(--color-cobalt);
   transform: scaleX(0);
   transition: transform 260ms var(--ease-out-soft);
 }
@@ -442,19 +400,12 @@ body::before {
 }
 
 /*
- * Testimonial card. Softer than the site's 6px cards on purpose: these are
- * people's words, and a rounded, lit surface reads as warmer than a box.
- *
- * The surface is a faint top-lit gradient with a 1px inner highlight along the
- * top edge, so the card has depth without a drop shadow at rest. On hover it
- * lifts 4px and gains a shadow; the rail has already paused under the pointer,
- * so the lift never fights the drift.
+ * Testimonial card: a lighter cobalt panel on the cobalt band. On hover it
+ * lifts 4px, its frame turns marigold and it gains a shadow; the rail has
+ * already paused under the pointer, so the lift never fights the drift.
  */
 .quote-card {
-  background:
-    radial-gradient(120% 80% at 100% 0%, rgba(230, 183, 94, 0.07), transparent 55%),
-    linear-gradient(165deg, #2E261D 0%, #231C15 100%);
-  box-shadow: inset 0 1px 0 rgba(244, 235, 221, 0.06);
+  background: var(--color-band-card);
   transition:
     transform 280ms var(--ease-out-soft),
     border-color 280ms var(--ease-out-soft),
@@ -463,10 +414,8 @@ body::before {
 @media (hover: hover) {
   .quote-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(230, 183, 94, 0.35);
-    box-shadow:
-      inset 0 1px 0 rgba(244, 235, 221, 0.08),
-      0 22px 44px -18px rgba(0, 0, 0, 0.6);
+    border-color: var(--color-marigold-light);
+    box-shadow: 0 22px 44px -18px rgba(10, 18, 70, 0.55);
   }
 }
 
@@ -478,7 +427,7 @@ body::before {
   animation: dialog-in 240ms var(--ease-out-soft);
 }
 .quote-dialog::backdrop {
-  background: rgba(29, 24, 18, 0.55);
+  background: rgba(18, 21, 36, 0.55);
   backdrop-filter: blur(3px);
 }
 
@@ -560,7 +509,7 @@ body::before {
   }
 }
 
-/* The consent checkbox's tick: a white stroke on sindoor once checked. */
+/* The consent checkbox's tick: a white stroke on cobalt once checked. */
 .form-check:checked {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
 }
@@ -572,4 +521,37 @@ body::before {
  */
 .ruled-field:focus-visible {
   outline: none;
+}
+
+/* ---------------------------------------------------------------------------
+   The sky graphics (components/art/SkyWheel.tsx, SkyGraphics.tsx).
+   The wheel and the sun's rays turn about the middle of their 600-unit
+   viewBox, too slowly to watch; the orbit turns back the other way. The
+   graha ticker slides by exactly one of its two identical runs.
+   --------------------------------------------------------------------------- */
+
+@keyframes sky-turn {
+  to { transform: rotate(360deg); }
+}
+@keyframes sky-turn-back {
+  to { transform: rotate(-360deg); }
+}
+.sky-spin {
+  transform-origin: 300px 300px;
+  animation: sky-turn 160s linear infinite;
+}
+.sky-orbit {
+  transform-origin: 300px 300px;
+  animation: sky-turn-back 60s linear infinite;
+}
+.ticker-track {
+  animation: marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-spin,
+  .sky-orbit,
+  .ticker-track {
+    animation: none;
+  }
 }

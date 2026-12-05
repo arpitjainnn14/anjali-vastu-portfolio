@@ -14,7 +14,7 @@ import { AlertIcon } from '@/components/ui/Icons';
  * Focus thickens the rule to a 2px ink line and warms the field behind it,
  * so the line you are writing on is obvious on a phone; the keyboard outline
  * is the global one.
- * Errors are sindoor, with `aria-invalid` and an icon, so colour never
+ * Errors are cobalt, with `aria-invalid` and an icon, so colour never
  * carries the meaning alone.
  *
  * Every field gets a real <label>. A placeholder is never a label.
@@ -23,12 +23,12 @@ import { AlertIcon } from '@/components/ui/Icons';
 const CONTROL =
   'ruled-field w-full rounded-none border-0 border-b bg-transparent px-0 text-[16px] text-ink ' +
   'transition-[border-color,box-shadow,background-color] duration-[160ms] ease-out ' +
-  'placeholder:text-muted/70 focus:bg-paper/50 ' +
+  'placeholder:text-muted/70 focus:bg-ground/50 ' +
   'disabled:opacity-60 disabled:cursor-not-allowed';
 
 function border(error?: string) {
   return error
-    ? 'border-sindoor shadow-[inset_0_-1px_0_0_var(--color-sindoor)]'
+    ? 'border-cobalt shadow-[inset_0_-1px_0_0_var(--color-cobalt)]'
     : 'border-line-strong hover:border-muted focus:border-ink focus:shadow-[inset_0_-1px_0_0_var(--color-ink)]';
 }
 
@@ -67,7 +67,7 @@ function describedBy(id: string, error?: string, hint?: string) {
 
 function FieldError({ id, message }: { id: string; message: string }) {
   return (
-    <span id={id} className="flex items-center gap-2 t-small text-sindoor">
+    <span id={id} className="flex items-center gap-2 t-small text-cobalt">
       <AlertIcon size={15} />
       {message}
     </span>
@@ -262,9 +262,9 @@ export function CheckboxField({
           className={
             'mt-0.5 h-5 w-5 shrink-0 cursor-pointer appearance-none rounded-[3px] border bg-card ' +
             'bg-center bg-no-repeat transition-colors duration-[160ms] ' +
-            'form-check checked:border-sindoor checked:bg-sindoor ' +
+            'form-check checked:border-cobalt checked:bg-cobalt ' +
             'disabled:cursor-not-allowed disabled:opacity-60 ' +
-            (error ? 'border-sindoor' : 'border-muted hover:border-ink')
+            (error ? 'border-cobalt' : 'border-muted hover:border-ink')
           }
         />
         <span>{children}</span>

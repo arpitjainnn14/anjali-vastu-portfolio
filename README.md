@@ -143,13 +143,17 @@ links, prices, slugs, icons, images and the shape of each section stay in code.
 - **Copy lives in `content/en/` and `content/hi/`.** Components take strings
   from there, including screen-reader labels and punctuation that differs by
   language (Hindi ends a sentence with "।"). A heading word wrapped in `*asterisks*` renders as the
-  italic accent (see `Accented` in `components/ui/Section.tsx`).
+  marigold-highlighted accent (see `Accented` in `components/ui/Section.tsx`).
+  The Devanagari words the graphics draw (graha names, house numerals, the
+  moon's two ends) are the same on both sites and live in `skyChart` in
+  `content/shared.ts`.
 - **Unknown facts stay as `TODO(...)` markers.** Never invent one. `lib/todo.ts`
   hides them from visitors; `grep -rn "TODO(" src/` lists what is still missing
   before launch.
 - **Design tokens** are declared once in the `@theme` block of
-  `app/globals.css` (paper, ink, sindoor, haldi, night). Use the token classes
-  (`bg-paper`, `text-sindoor`) rather than raw hex values.
+  `app/globals.css` (ground, warm, ink, cobalt, marigold, band). Use the token
+  classes (`bg-ground`, `text-cobalt`) rather than raw hex values. Marigold is
+  never text on a light ground (2.1:1); it is for fills, highlights and lines.
 - **Motion is opt-in by attribute.** `data-reveal`, `data-reveal-group` /
   `data-reveal-item`, `data-parallax`, the services stage (`data-stack`), the
   hero's `data-turn` / `data-drift-out`, `data-unveil`, `data-magnetic`,
@@ -185,8 +189,15 @@ a component, these patterns are out — they are what made it look generated:
 - **No dashed borders**, and no outlined card around the contact form: its
   fields are ruled lines, not boxes.
 
-What carries the design instead: the paper-and-ink palette, Fraunces with one
-italic accent word per heading (`*asterisks*` in content, underlined by the
-inked `.accent` stroke), the kundli chart, the portrait, and her seal
+What carries the design instead (the "Modern Jyotish" redesign, Dec 2026): a
+white ground with ink type, cobalt for the action and the bands, marigold for
+the sun; Bricolage Grotesque set heavy and tight for headings, with one
+marigold-highlighted accent word per heading (`*asterisks*` in content); square
+corners, 2px ink rules and a marigold offset block behind framed things (the
+service cards, the portrait); and graphics drawn from the subject itself, in
+`components/art/`: the sky wheel around her portrait (27 nakshatras, 12 houses),
+the graha ticker, the kundli, the Lo Shu square, the Vastu compass, the moon's
+phases as a divider, the turning sun behind the contact section, and her seal
 (`components/art/Seal.tsx`) — used three times only, where emphasis is needed.
 Each `Seal` needs a unique `id`, since its curved text hangs off path ids.
+Gradient washes are out too: the page is flat white, warm and cobalt.

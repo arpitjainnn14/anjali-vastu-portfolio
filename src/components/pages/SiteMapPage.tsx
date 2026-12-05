@@ -32,7 +32,7 @@ export function SiteMapPage({ c, locale, posts }: { c: Content; locale: Locale; 
                   <li key={page.href} className="flex max-w-[52ch] flex-col gap-1">
                     <Link
                       href={page.href}
-                      className="ink-link inline-flex min-h-11 items-center self-start font-display text-[19px] text-sindoor md:min-h-0"
+                      className="ink-link inline-flex min-h-11 items-center self-start font-display text-[19px] text-cobalt md:min-h-0"
                     >
                       {page.label}
                     </Link>

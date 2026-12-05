@@ -20,7 +20,7 @@ export function SiteBody({ c, locale, children }: { c: Content; locale: Locale; 
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(siteGraph())} />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-100 focus:rounded-control focus:bg-sindoor focus:px-5 focus:py-3 focus:text-card focus:t-small focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-100 focus:rounded-control focus:bg-cobalt focus:px-5 focus:py-3 focus:text-card focus:t-small focus:font-semibold"
       >
         {c.nav.labels.skipToContent}
       </a>

@@ -79,3 +79,17 @@ export const practisingSince = 2017;
 
 /** City and state, the same in structured data and in visible copy either language. */
 export const geo = { city: 'Palwal', state: 'Haryana' } as const;
+
+/**
+ * Words the graphics draw (components/art), the same on English and Hindi
+ * pages: they are part of the picture, in the script astrologers write them in.
+ * Decorative: the graphics are aria-hidden, so none of this is read aloud.
+ */
+export const skyChart = {
+  /** The nine grahas, as the ticker runs them. */
+  grahas: ['सूर्य', 'चन्द्र', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'राहु', 'केतु'],
+  /** The twelve houses, for the hero wheel's inner ring. */
+  houses: ['१', '२', '३', '४', '५', '६', '७', '८', '९', '१०', '११', '१२'],
+  /** The ends of the moon-phase divider: new moon and full moon. */
+  moon: { start: 'अमावस्या', end: 'पूर्णिमा' },
+} as const;

@@ -41,7 +41,7 @@ export function Seal({
       height={size}
       role="img"
       aria-label={seal.alt}
-      className={`shrink-0 -rotate-6 text-sindoor ${className}`}
+      className={`shrink-0 -rotate-6 text-cobalt ${className}`}
     >
       <g fill="none" stroke="currentColor" opacity="0.88">
         {/* Outer ring: four cubics at 56.4 / 55.2 / 56.2 / 55.4 radius. */}

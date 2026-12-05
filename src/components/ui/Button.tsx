@@ -3,12 +3,13 @@ import { SmartLink } from '@/components/ui/SmartLink';
 /**
  * Button.
  *
- * A pill, 54px tall on mobile and 56 on desktop. The primary is sindoor with
- * paper-white text (6.9:1); there is one primary per section.
+ * A square-cornered block, 54px tall on mobile and 56 on desktop, like the
+ * rules and frames of the sky chart. The primary is cobalt with white text
+ * (8.6:1); there is one primary per section. The secondary is an ink frame.
  *
- *   hover   deeper sindoor, and the icon or arrow inside nudges forward
+ *   hover   deeper cobalt, and the icon or arrow inside nudges forward
  *   active  pressed 1px down
- *   focus   2px sindoor outline at 3px offset, never transitioned
+ *   focus   2px cobalt outline at 3px offset, never transitioned
  *   pointer leans a little toward a mouse pointer (`data-magnetic`, Motion.tsx)
  *
  * Renders a real <a> when it navigates and a real <button> when it acts.
@@ -23,10 +24,10 @@ const METRICS =
 
 const VARIANTS = {
   primary:
-    'bg-sindoor text-card hover:bg-sindoor-deep ' +
-    'disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-sindoor',
+    'bg-cobalt text-card hover:bg-cobalt-deep ' +
+    'disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-cobalt',
   secondary:
-    'border border-line-strong bg-transparent text-ink hover:border-ink ' +
+    'border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-ground ' +
     'disabled:cursor-not-allowed disabled:opacity-50',
 } as const;
 

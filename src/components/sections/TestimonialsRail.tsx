@@ -76,7 +76,7 @@ function quoteType(t: Testimonial, size: 'card' | 'dialog') {
 /** A large set quotation mark, in the display face rather than an SVG. */
 function QuoteMark() {
   return (
-    <span aria-hidden="true" className="-mb-6 block font-display text-[72px] leading-none text-haldi-light">
+    <span aria-hidden="true" className="-mb-6 block font-display text-[72px] leading-none text-marigold-light">
       “
     </span>
   );
@@ -91,7 +91,7 @@ function QuoteWatermark() {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute right-6 top-3 -z-10 h-[64px] select-none overflow-visible font-display text-[128px] leading-[0.9] text-haldi-light/[.10]"
+      className="pointer-events-none absolute right-6 top-3 -z-10 h-[64px] select-none overflow-visible font-display text-[128px] leading-[0.9] text-marigold-light/[.10]"
     >
       “
     </span>
@@ -107,7 +107,7 @@ function Monogram({ name, hindi }: { name: string; hindi: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-haldi-light/25 bg-haldi-light/10 text-haldi-light ${
+      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-marigold-light/25 bg-marigold-light/10 text-marigold-light ${
         hindi ? 'font-deva text-[19px]' : 'font-display text-[20px]'
       }`}
     >
@@ -143,7 +143,7 @@ function QuoteCard({
       aria-hidden={duplicate || undefined}
       className={
         'quote-card relative isolate m-0 flex w-[300px] shrink-0 flex-col gap-3 overflow-hidden ' +
-        'rounded-[22px] border border-night-line p-5 sm:w-[420px] md:gap-4 md:px-9 md:pb-8 md:pt-9 ' +
+        'border border-band-line p-5 sm:w-[420px] md:gap-4 md:px-9 md:pb-8 md:pt-9 ' +
         (duplicate ? 'marquee-dup' : '')
       }
     >
@@ -151,7 +151,7 @@ function QuoteCard({
 
       {testimonial.title && (
         <p
-          className={`m-0 line-clamp-1 font-semibold text-haldi-light md:line-clamp-2 ${
+          className={`m-0 line-clamp-1 font-semibold text-marigold-light md:line-clamp-2 ${
             hindi ? 'font-deva text-[16px] leading-[1.6]' : 'text-[15px] leading-[1.45]'
           }`}
         >
@@ -159,7 +159,7 @@ function QuoteCard({
         </p>
       )}
 
-      <blockquote className={`m-0 line-clamp-3 text-cream md:line-clamp-4 ${quoteType(testimonial, 'card')}`}>
+      <blockquote className={`m-0 line-clamp-3 text-on-band md:line-clamp-4 ${quoteType(testimonial, 'card')}`}>
         {excerpt}
       </blockquote>
 
@@ -170,7 +170,7 @@ function QuoteCard({
         aria-haspopup="dialog"
         aria-label={`${testimonialsSection.readMore}: ${testimonial.name}`}
         lang={locale}
-        className="group mt-auto inline-flex min-h-11 cursor-pointer items-center gap-2 self-start bg-transparent p-0 text-[15px] font-semibold text-haldi-light transition-colors duration-200 hover:text-cream"
+        className="group mt-auto inline-flex min-h-11 cursor-pointer items-center gap-2 self-start bg-transparent p-0 text-[15px] font-semibold text-marigold-light transition-colors duration-200 hover:text-on-band"
       >
         {testimonialsSection.readMore}
         <ArrowRightIcon size={15} className="nudge" />
@@ -186,11 +186,11 @@ function QuoteCard({
         creates is kept small by clamping harder on phones (below), not by
         breaking the alignment.
       */}
-      <figcaption className="flex items-center gap-3.5 border-t border-night-line/70 pt-4 md:pt-5">
+      <figcaption className="flex items-center gap-3.5 border-t border-band-line/70 pt-4 md:pt-5">
         <Monogram name={testimonial.name} hindi={hindi} />
         <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="truncate text-[16px] font-semibold text-cream">{testimonial.name}</span>
-          <span lang={locale} className="truncate t-small text-cream-muted">
+          <span className="truncate text-[16px] font-semibold text-on-band">{testimonial.name}</span>
+          <span lang={locale} className="truncate t-small text-on-band-muted">
             {attributionOf(testimonial)}
           </span>
         </span>
@@ -275,7 +275,7 @@ export function TestimonialsRail({
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? testimonialsSection.play : testimonialsSection.pause}
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-night-line bg-transparent text-haldi-light transition-colors duration-200 hover:border-haldi-light hover:text-cream"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-band-line bg-transparent text-marigold-light transition-colors duration-200 hover:border-marigold-light hover:text-on-band"
             >
               {paused ? <PlayIcon /> : <PauseIcon />}
             </button>
@@ -349,7 +349,7 @@ export function TestimonialsRail({
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
         aria-labelledby="quote-dialog-name"
-        className="quote-dialog on-night m-auto w-[calc(100vw-2rem)] max-w-[680px] rounded-[22px] border border-night-line bg-night-card p-0 text-cream"
+        className="quote-dialog on-band m-auto w-[calc(100vw-2rem)] max-w-[680px] border border-band-line bg-band-card p-0 text-on-band"
       >
         {active && (
           <div
@@ -361,7 +361,7 @@ export function TestimonialsRail({
               onClick={() => dialogRef.current?.close()}
               aria-label={testimonialsSection.close}
               lang={locale}
-              className="absolute right-3 top-3 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-transparent text-cream-muted transition-colors duration-200 hover:text-cream md:right-4 md:top-4"
+              className="absolute right-3 top-3 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-transparent text-on-band-muted transition-colors duration-200 hover:text-on-band md:right-4 md:top-4"
             >
               <svg
                 width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -375,7 +375,7 @@ export function TestimonialsRail({
 
             {active.title && (
               <p
-                className={`m-0 pr-10 font-semibold text-haldi-light ${
+                className={`m-0 pr-10 font-semibold text-marigold-light ${
                   active.lang === 'hi' ? 'font-deva text-[17px] leading-[1.6]' : 'text-[17px] leading-[1.45]'
                 }`}
               >
@@ -391,13 +391,13 @@ export function TestimonialsRail({
               ))}
             </blockquote>
 
-            <div className="flex items-center gap-3.5 border-t border-night-line/70 pt-5">
+            <div className="flex items-center gap-3.5 border-t border-band-line/70 pt-5">
               <Monogram name={active.name} hindi={active.lang === 'hi'} />
               <span className="flex flex-col gap-0.5">
-                <span id="quote-dialog-name" className="text-[17px] font-semibold text-cream">
+                <span id="quote-dialog-name" className="text-[17px] font-semibold text-on-band">
                   {active.name}
                 </span>
-                <span lang={locale} className="t-small text-cream-muted">
+                <span lang={locale} className="t-small text-on-band-muted">
                   {attributionOf(active)}
                 </span>
               </span>

@@ -53,7 +53,7 @@ export function PolicyDocument({ c, doc }: { c: Content; doc: PolicyDoc }) {
             <span className="t-body">
               <SmartLink
                 href={whatsappHref(c)}
-                className="ink-link inline-flex min-h-11 items-center text-sindoor md:min-h-0"
+                className="ink-link inline-flex min-h-11 items-center text-cobalt md:min-h-0"
               >
                 {doc.reachLink}
               </SmartLink>
@@ -64,7 +64,7 @@ export function PolicyDocument({ c, doc }: { c: Content; doc: PolicyDoc }) {
                 {policyPages.emailPrefix}
                 <SmartLink
                   href={`mailto:${email}`}
-                  className="ink-link inline-flex min-h-11 items-center text-sindoor md:min-h-0"
+                  className="ink-link inline-flex min-h-11 items-center text-cobalt md:min-h-0"
                 >
                   {email}
                 </SmartLink>

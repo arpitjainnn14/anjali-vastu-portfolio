@@ -1,4 +1,4 @@
-import { Fraunces, Hanken_Grotesk, Tiro_Devanagari_Hindi } from 'next/font/google';
+import { Bricolage_Grotesque, Hind, Tiro_Devanagari_Hindi } from 'next/font/google';
 
 /*
  * The fonts both root layouts load. Self-hosted by next/font: no third-party
@@ -7,24 +7,27 @@ import { Fraunces, Hanken_Grotesk, Tiro_Devanagari_Hindi } from 'next/font/googl
  * defined in the Hindi layout.
  */
 
-/* Variable, with the SOFT and optical-size axes the type scale leans on. */
-export const fraunces = Fraunces({
+/*
+ * Headings. Variable, with the optical-size axis: the big display sizes get
+ * the tighter, punchier cut, small headings the open one.
+ */
+export const bricolage = Bricolage_Grotesque({
   weight: 'variable',
-  style: ['normal', 'italic'],
-  axes: ['SOFT', 'opsz'],
+  axes: ['opsz'],
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-fraunces',
+  variable: '--font-bricolage',
 });
 
-export const hanken = Hanken_Grotesk({
-  weight: ['400', '500', '600', '700'],
+/* Body text. Hind also covers Devanagari, so mixed English–Hindi lines keep one voice. */
+export const hind = Hind({
+  weight: ['400', '500', '600'],
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-hanken',
+  variable: '--font-hind',
 });
 
-/* A serif Devanagari to sit beside Fraunces. Hindi quotes and chart labels; on Hindi pages, the headings. */
+/* A serif Devanagari: Hindi quotes, the graha names and house numerals; on Hindi pages, the headings. */
 export const tiroDeva = Tiro_Devanagari_Hindi({
   weight: '400',
   subsets: ['devanagari'],

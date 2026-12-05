@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { getContent } from '@/content';
 import { SiteBody } from '@/components/layout/SiteBody';
 import { siteUrl } from '@/lib/site-url';
-import { fraunces, hanken, tiroDeva } from '../fonts';
+import { bricolage, hind, tiroDeva } from '../fonts';
 import '../globals.css';
 
 /**
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#F7F1E6',
+  themeColor: '#FFFFFF',
   colorScheme: 'light',
 };
 
@@ -47,9 +47,9 @@ export default function EnglishRootLayout({ children }: { children: React.ReactN
     <html
       lang={c.site.locale}
       data-scroll-behavior="smooth"
-      className={`${fraunces.variable} ${hanken.variable} ${tiroDeva.variable}`}
+      className={`${bricolage.variable} ${hind.variable} ${tiroDeva.variable}`}
     >
-      <body className="bg-paper font-body text-body antialiased">
+      <body className="bg-ground font-body text-body antialiased">
         <SiteBody c={c} locale="en">
           {children}
         </SiteBody>

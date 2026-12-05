@@ -12,7 +12,7 @@ function fakeKv() {
 }
 
 describe('firstDelivery (decision 2: no duplicate booking pings)', () => {
-  it('is true the first time a message arrives and false when Cal ID sends the same one again', async () => {
+  it('is true the first time a message arrives and false when the same one is sent again', async () => {
     const kv = fakeKv();
     expect(await firstDelivery(kv, '{"triggerEvent":"BOOKING_CREATED","payload":{"uid":"a"}}')).toBe(true);
     expect(await firstDelivery(kv, '{"triggerEvent":"BOOKING_CREATED","payload":{"uid":"a"}}')).toBe(false);

@@ -4,7 +4,7 @@ import { getContent, locales, type Content } from './index';
 
 /**
  * The parts of a content bundle that are identifiers, not words: icon keys,
- * slugs, hrefs, Cal ID slugs, form field names, picker weights. A translation
+ * slugs, hrefs, form field names, picker weights. A translation
  * changes the words around them and never these.
  *
  * `Content` widens every string to `string` (see locale.ts), so TypeScript
@@ -35,7 +35,6 @@ function identifiersOf(c: Content) {
     services: c.services.map((s) => ({ slug: s.slug, icon: s.icon, booking: s.booking, covers: s.covers.length })),
     booking: {
       live: c.booking.live,
-      embed: c.booking.embed,
       detailsLineKeys: Object.keys(c.booking.detailsMessage.lines).sort(),
     },
     picker: {

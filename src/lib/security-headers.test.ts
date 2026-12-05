@@ -6,7 +6,7 @@ describe('security headers (SEO audit)', () => {
     const names = SECURITY_HEADERS.map((h) => h.key);
     expect(names).toEqual(expect.arrayContaining(['Strict-Transport-Security', 'X-Content-Type-Options', 'Referrer-Policy', 'X-Frame-Options', 'Permissions-Policy']));
   });
-  it('does not switch off the payment feature Cal ID’s checkout uses', () => {
+  it('does not switch off the payment feature a Razorpay checkout would use', () => {
     const policy = SECURITY_HEADERS.find((h) => h.key === 'Permissions-Policy')?.value ?? '';
     expect(policy).not.toContain('payment');
   });

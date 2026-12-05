@@ -32,8 +32,8 @@ export type Service = {
   covers: string[];
   /** What a student/client needs to bring or know. */
   youWillNeed: string;
-  /** Booked and paid online through Cal ID. null: arranged on WhatsApp only. */
-  booking: { calSlug: string; fee: Fee } | null;
+  /** Paid online (a Razorpay Payment Page, shared.ts), the time agreed on WhatsApp. null: arranged on WhatsApp only. */
+  booking: { fee: Fee } | null;
 };
 
 export const services: Service[] = [
@@ -87,11 +87,12 @@ export const services: Service[] = [
       },
     ],
     liveFirstStep: {
-      title: 'Book a time, or message her first',
+      title: 'Pay online, or message her first',
       body:
-        'You can book and pay for a Vedic astrology or numerology consultation online. ' +
-        'If you are not sure which reading you need, or you are interested in Vastu, ' +
-        'just message Anjali on WhatsApp. She will help you choose the right option.',
+        'You can pay for a Vedic astrology or numerology consultation online, then ' +
+        'agree a time with Anjali on WhatsApp. If you are not sure which reading you ' +
+        'need, or you are interested in Vastu, just message her first. She will help ' +
+        'you choose the right option.',
     },
     closing: 'Ready to begin?',
     whatsappLabel: 'Ask about Vedic astrology on WhatsApp',
@@ -110,7 +111,7 @@ export const services: Service[] = [
       'TODO(vedic-covers-4)',
     ],
     youWillNeed: 'Birth date, time and place',
-    booking: { calSlug: 'vedic-astrology', fee: consultationFee },
+    booking: { fee: consultationFee },
   },
   {
     slug: 'numerology',
@@ -160,11 +161,11 @@ export const services: Service[] = [
       },
     ],
     liveFirstStep: {
-      title: 'Book a time, or message her first',
+      title: 'Pay online, or message her first',
       body:
-        'You can book and pay for a numerology consultation online. If you are not ' +
-        'sure whether you need numerology, astrology or Vastu, just message Anjali on ' +
-        'WhatsApp. She will help you choose the right option.',
+        'You can pay for a numerology consultation online, then agree a time with ' +
+        'Anjali on WhatsApp. If you are not sure whether you need numerology, astrology ' +
+        'or Vastu, just message her first. She will help you choose the right option.',
     },
     closing: 'Ready to begin?',
     whatsappLabel: 'Ask about numerology on WhatsApp',
@@ -183,7 +184,7 @@ export const services: Service[] = [
       'TODO(numerology-covers-4)',
     ],
     youWillNeed: 'Full name and date of birth',
-    booking: { calSlug: 'numerology', fee: consultationFee },
+    booking: { fee: consultationFee },
   },
   {
     slug: 'vastu',
@@ -277,11 +278,11 @@ export const servicesSection = {
  * by `howItWorksSteps` in `lib/booking.ts`.
  */
 export const bookFirstStepLive = {
-  title: 'Book a time, or message her first',
+  title: 'Pay online, or message her first',
   body:
-    'A chart reading or numerology consultation can be booked and paid for ' +
-    'online. For Vastu, or if you are not sure which you need, message her on ' +
-    'WhatsApp and she will point you to the right one.',
+    'A chart reading or numerology consultation can be paid for online, and the ' +
+    'time agreed with her on WhatsApp. For Vastu, or if you are not sure which you ' +
+    'need, message her first and she will point you to the right one.',
 } as const;
 
 /**

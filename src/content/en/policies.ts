@@ -37,22 +37,22 @@ export const terms = {
     {
       heading: 'Booking and payment',
       body:
-        'You choose a time on the booking page and pay the full fee when you book. ' +
-        'Payment is handled by Razorpay. Your booking is confirmed as soon as the ' +
-        'payment goes through, and the confirmation is sent to your email.',
+        'You pay the full fee online when you book. Payment is handled by Razorpay, ' +
+        'which emails you a receipt. After paying, you message Anjali on WhatsApp and ' +
+        'agree a time for the consultation that suits you both.',
     },
     {
       heading: 'Before your consultation',
       body:
         'For a chart reading, send Anjali your date, time and place of birth. For ' +
         'numerology, your full name and date of birth. The page you see after ' +
-        'booking has a button to send them on WhatsApp.',
+        'paying has a button to send them on WhatsApp.',
     },
     {
       heading: 'Rescheduling',
       body:
-        'You may reschedule once, at least 24 hours before your session, using ' +
-        'the link in your confirmation email.',
+        'You may reschedule once, at least 24 hours before your session, by ' +
+        'messaging Anjali on WhatsApp.',
     },
     {
       heading: 'Remedies',
@@ -93,15 +93,18 @@ export const refundPolicy = {
       heading: 'When you get a refund',
       body:
         'You get a full refund if Anjali is unable to hold your session and a new ' +
-        'time cannot be agreed, if you were charged twice for one booking, or if ' +
-        'your payment went through but no booking was made. Any other genuine ' +
-        'circumstance is considered by Anjali, and the decision is hers.',
+        'time cannot be agreed, or if you were charged twice for one booking. Any ' +
+        'other genuine circumstance is considered by Anjali, and the decision is hers.',
+    },
+    {
+      heading: 'If no time suits you both',
+      body: 'TODO(no-time-agreed-refund: what happens to the fee if, after paying, the client and Anjali cannot agree a time — Anjali to decide)',
     },
     {
       heading: 'Rescheduling instead',
       body:
-        'You may reschedule once, at least 24 hours before your session, using the ' +
-        'link in your confirmation email. A missed session is not refunded.',
+        'You may reschedule once, at least 24 hours before your session, by messaging ' +
+        'Anjali on WhatsApp. A missed session is not refunded.',
     },
     {
       heading: 'The three months of calls',

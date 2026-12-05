@@ -6,7 +6,7 @@ import { WhatsAppIcon } from '@/components/ui/Icons';
 import { bookedCopy, detailsHref, type BookableService } from '@/lib/booking';
 import { pageMetadata } from '@/lib/metadata';
 
-/** Never indexed: a thank-you page, reached only from Cal ID. */
+/** Never indexed: a thank-you page, reached only from the Razorpay Payment Page. */
 export function bookedMetadata(c: Content, locale: Locale, path: string): Metadata {
   return {
     ...pageMetadata({
@@ -21,9 +21,10 @@ export function bookedMetadata(c: Content, locale: Locale, path: string): Metada
 }
 
 /**
- * Where Cal ID sends a customer after paying. Its job is the one step Cal ID
- * cannot do: getting the birth details to Anjali on WhatsApp. The URL only
- * chooses wording; nothing here is proof of a booking.
+ * Where the Razorpay Payment Page sends a customer after paying. Its job is
+ * the next step: the birth details and the times that suit them, to Anjali on
+ * WhatsApp, where the time is agreed. The URL only chooses wording; nothing
+ * here is proof of a payment (Anjali checks that in Razorpay).
  */
 export function BookedView({ c, service }: { c: Content; service: BookableService | null }) {
   const copy = bookedCopy(c, service);

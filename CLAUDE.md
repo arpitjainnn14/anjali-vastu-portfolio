@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @AGENTS.md
 
-Marketing site for Anjali Jain's astrology, numerology and Vastu practice. Its job is to get a visitor to message her on WhatsApp (and, per the booking work in progress, to book and pay). Next.js 16 App Router, React 19, TypeScript, Tailwind v4, GSAP.
+Marketing site for Anjali Jain's astrology, numerology and Vastu practice. Its job is to get a visitor to message her on WhatsApp (and to pay online for a consultation, then fix the time on WhatsApp). Next.js 16 App Router, React 19, TypeScript, Tailwind v4, GSAP.
 
 The site is bilingual: English at its usual URLs and Hindi under `/hi`, with copy in `src/content/en` and `src/content/hi` (every copy edit goes in both; see "Two languages" in `README.md`).
 
@@ -36,4 +36,4 @@ Deployed through `@opennextjs/cloudflare` (`wrangler.jsonc`, `open-next.config.t
 ## Server boundaries
 
 - `src/app/api/contact/route.ts` proxies the contact form to Forminit so the key stays server-side; validation is shared with the browser through `src/lib/contact-form.ts`. Forminit's responses are logged, never shown to visitors.
-- Razorpay: `src/lib/razorpay.ts`, `/api/create-order`, `/api/verify-payment` and `/pay-test` are a **dev-only learning sandbox** — every entry point returns 404 when `NODE_ENV === 'production'`. Real bookings are paid through Cal ID's Razorpay app. The server fixes the amount; the browser never sends one. Design and plan: `docs/superpowers/specs/2026-09-26-online-booking-design.md` and `docs/superpowers/plans/2026-09-26-online-booking.md`.
+- Razorpay: `src/lib/razorpay.ts`, `/api/create-order`, `/api/verify-payment` and `/pay-test` are a **dev-only learning sandbox** — every entry point returns 404 when `NODE_ENV === 'production'`. Real bookings are paid on Razorpay Payment Pages that the site only links to (`paymentPages` in `src/content/shared.ts`); Razorpay redirects back to `/booked/<service>`, and the time is agreed with Anjali on WhatsApp. Cal ID was removed in Dec 2026; the Sept 2026 booking spec and plan in `docs/superpowers/` describe the old Cal ID flow. The sandbox server fixes the amount; the browser never sends one.

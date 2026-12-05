@@ -3,11 +3,10 @@ import type { Content, Locale } from '@/content';
 import { Section, Container } from '@/components/ui/Section';
 import { ButtonLink } from '@/components/ui/Button';
 import { SmartLink } from '@/components/ui/SmartLink';
-import { ArrowRightIcon } from '@/components/ui/Icons';
-import { bookableServices, bookPageHref, calLink, calUrl, type BookableService } from '@/lib/booking';
+import { ArrowRightIcon, WhatsAppIcon } from '@/components/ui/Icons';
+import { bookableServices, bookPageHref, paymentPageUrl, type BookableService } from '@/lib/booking';
 import { whatsappHref } from '@/lib/whatsapp';
 import { pageMetadata } from '@/lib/metadata';
-import { CalInline } from '@/components/ui/CalInline';
 
 /**
  * Kept out of search until booking is live: an indexed page offering a
@@ -32,11 +31,14 @@ export function bookingMetadata(c: Content, locale: Locale, chosen: BookableServ
 }
 
 /**
- * Book and pay for a consultation. Cal ID does the calendar and the payment;
- * this view chooses the service and hands over.
+ * Book a consultation: choose the service, see the three steps (pay, send
+ * details, agree a time), and pay on the service's Razorpay Payment Page.
+ * Razorpay sends the visitor back to /booked/<service>, which opens WhatsApp.
+ * The time is agreed there with Anjali, not on a calendar.
  */
 export function BookingView({ c, locale, chosen }: { c: Content; locale: Locale; chosen: BookableService }) {
   const page = c.booking.page;
+  const payUrl = paymentPageUrl(chosen);
 
   return (
     <Section className="pt-28 md:pt-40">
@@ -44,25 +46,18 @@ export function BookingView({ c, locale, chosen }: { c: Content; locale: Locale;
         <div className="flex max-w-[760px] flex-col gap-5">
           <h1 className="t-h1 m-0 text-ink">{page.heading}</h1>
           <p className="t-lead m-0">{page.lead}</p>
-          <p className="t-body m-0">
-            {c.booking.offerLine} {page.detailsNote}
-          </p>
         </div>
 
         <nav aria-label={page.chooseLabel} className="mt-10 flex flex-wrap gap-3">
           {bookableServices(c).map((service) => {
             const current = service.slug === chosen.slug;
             return (
-              /*
-                A plain <a>, not next/link: the calendar embed's script runs
-                once per page load, so switching service must be a real load.
-              */
               <a
                 key={service.slug}
                 href={bookPageHref(service, locale)}
                 aria-current={current ? 'page' : undefined}
                 className={
-                  'inline-flex min-h-11 items-center rounded-control border px-5 t-small font-semibold no-underline transition-colors duration-200 ' +
+                  'inline-flex min-h-11 items-center rounded-control border-2 px-5 t-small font-semibold no-underline transition-colors duration-200 ' +
                   (current ? 'border-ink bg-ink text-card' : 'border-line-strong text-ink hover:border-ink')
                 }
               >
@@ -72,39 +67,44 @@ export function BookingView({ c, locale, chosen }: { c: Content; locale: Locale;
           })}
         </nav>
 
-        <div className="mt-8">
-          {c.booking.embed ? (
-            <>
-              <CalInline
-                key={chosen.slug}
-                namespace={chosen.slug}
-                calLink={calLink(chosen)}
-                scriptUrl={c.booking.embed.scriptUrl}
-                origin={c.booking.embed.origin}
-              />
-              <SmartLink
-                href={calUrl(chosen)}
-                className="ink-link mt-4 inline-flex min-h-11 items-center t-small text-cobalt md:min-h-0"
-              >
-                {page.openCalendar}
-              </SmartLink>
-            </>
-          ) : (
-            <div className="flex flex-col items-start gap-4 rounded-card border border-line-strong bg-card p-6 md:p-8">
-              <span className="font-display text-[22px] text-ink md:text-[24px]">{chosen.name}</span>
-              <span className="t-small text-muted">{chosen.question}</span>
-              <ButtonLink href={calUrl(chosen)}>
-                {page.pickTime}
+        <div className="mt-8 max-w-[760px] border-2 border-ink bg-card p-6 shadow-[10px_10px_0_0_var(--color-marigold)] md:p-9">
+          <span className="font-display text-[24px] font-extrabold text-ink md:text-[28px]">{chosen.name}</span>
+          <p className="t-small m-0 mt-1 text-muted">{chosen.question}</p>
+
+          <ol aria-label={page.stepsLabel} className="m-0 mt-7 grid list-none gap-5 p-0 md:grid-cols-3">
+            {page.steps.map((step, i) => (
+              <li key={step.title} className="flex flex-col gap-1.5">
+                <span className="font-display text-[30px] font-extrabold leading-none text-cobalt">{i + 1}</span>
+                <span className="font-display text-[18px] font-bold text-ink">{step.title}</span>
+                <span className="t-small text-body">{step.body}</span>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-8 flex flex-col items-start gap-3">
+            {payUrl ? (
+              /* Same tab: Razorpay brings the visitor back to /booked when the payment is done. */
+              <ButtonLink href={payUrl} target="_self" rel="noopener">
+                {page.payCta(chosen.booking.fee.display)}
                 <ArrowRightIcon size={17} className="nudge" />
               </ButtonLink>
-            </div>
-          )}
+            ) : (
+              <>
+                <p className="t-small m-0 text-muted">{page.payUnavailable}</p>
+                <ButtonLink href={whatsappHref(c, c.whatsappMessages.service(chosen.name))}>
+                  <WhatsAppIcon size={19} />
+                  {chosen.whatsappLabel}
+                </ButtonLink>
+              </>
+            )}
+            <p className="t-small m-0 text-muted">
+              {c.booking.offerLine} {page.detailsNote}
+            </p>
+          </div>
         </div>
 
-        <p className="t-small m-0 mt-4 text-muted">{page.lengthNote}</p>
-
         {/* Has its own WhatsApp link, so the floating one steps aside while this line is on screen. */}
-        <p className="t-small m-0 mt-8 text-muted" data-hides-sticky>
+        <p className="t-small m-0 mt-10 text-muted" data-hides-sticky>
           {page.vastuNote}{' '}
           <SmartLink href={whatsappHref(c, page.vastuMessage)} className="ink-link text-cobalt">
             {page.vastuLink}

@@ -39,26 +39,26 @@ export const consultationFee = { amount: 2151, display: '₹2,151' } as const;
 
 export type Fee = typeof consultationFee;
 
-export const cal = { baseUrl: 'https://cal.id', username: 'anjali-jain13' } as const;
-
 /**
- * On since 2026-09-29: Razorpay is live, Cal ID's Razorpay app passed live
- * payment, reschedule and refund tests, and the daily payments check runs.
- * Set to false to hide booking again: service pages go back to their WhatsApp
- * buttons, nothing links to /book, and /book becomes noindex.
+ * Paying online: one Razorpay Payment Page per service booked online, made in
+ * the Razorpay dashboard (Payment Pages), each with the amount fixed at the
+ * consultation fee and its redirect set to this site's /booked/<slug>. The
+ * site only links to them; no payment code or key runs on our server. The
+ * time is agreed afterwards with Anjali on WhatsApp (Cal ID was dropped in
+ * Dec 2026). null: not created yet.
  */
-export const bookingLive: boolean = true;
-
-/**
- * Cal ID's inline embed, from the Embed dialog in Cal ID. Checked in a
- * real browser (Sept 2026): the calendar renders. Headless browsers get a
- * Cloudflare challenge from cal.id instead, so automated checks show an
- * empty box. null shows a plain link to the Cal ID page instead.
- */
-export const bookingEmbed: { scriptUrl: string; origin: string } | null = {
-  scriptUrl: 'https://cal.id/embed-link/embed.js',
-  origin: 'https://cal.id',
+export const paymentPages: Record<'vedic-astrology' | 'numerology', string | null> = {
+  'vedic-astrology': null,
+  numerology: null,
 };
+
+/**
+ * Off until the Razorpay Payment Pages above exist, a live payment has been
+ * tested end to end, and the refund rule for "no time could be agreed" is
+ * settled (policies.ts). While false: service pages show their WhatsApp
+ * buttons, nothing links to /book, and /book is noindex.
+ */
+export const bookingLive: boolean = false;
 
 /**
  * Whether the Hindi site is switched on for visitors. Stays false until

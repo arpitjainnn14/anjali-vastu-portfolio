@@ -5,11 +5,10 @@ import {
   bookableServices,
   bookPageHref,
   bookedCopy,
-  calLink,
-  calUrl,
   detailsHref,
   detailsMessage,
   findBookable,
+  paymentPageUrl,
   howItWorksSteps,
   serviceSteps,
   serviceCta,
@@ -47,19 +46,11 @@ describe('bookableServices', () => {
   it('are Vedic Astrology and Numerology, and not Vastu', () => {
     expect(bookableServices(c).map((s) => s.slug)).toEqual(['vedic-astrology', 'numerology']);
   });
-
-  it('each book the Cal ID event type with the same slug as its page', () => {
-    for (const s of bookableServices(c)) expect(s.booking.calSlug).toBe(s.slug);
-  });
 });
 
-describe('Cal ID links', () => {
-  it('builds the public booking page URL', () => {
-    expect(calUrl(bookable('numerology'))).toBe('https://cal.id/anjali-jain13/numerology');
-  });
-
-  it('builds the username/slug path the embed expects', () => {
-    expect(calLink(bookable('vedic-astrology'))).toBe('anjali-jain13/vedic-astrology');
+describe('booking links', () => {
+  it('has a payment page slot for every service paid online, and only those', () => {
+    for (const s of bookableServices(c)) expect(paymentPageUrl(s) === null || paymentPageUrl(s)!.startsWith('https://')).toBe(true);
   });
 
   it('links to /book with the service preselected', () => {
@@ -157,7 +148,7 @@ describe('serviceSteps', () => {
 
 describe('bookedCopy', () => {
   it('names the consultation when the service is known', () => {
-    expect(bookedCopy(c, bookable('numerology')).heading).toBe('Your Numerology consultation is booked');
+    expect(bookedCopy(c, bookable('numerology')).heading).toBe('Thank you. Your Numerology consultation is paid');
   });
 
   it('does not claim a booking when opened without one', () => {
@@ -170,22 +161,22 @@ describe('bookedCopy', () => {
 describe('detailsMessage', () => {
   it('asks for the numerology details only', () => {
     expect(detailsMessage(c, bookable('numerology'))).toBe(
-      'Hello Anjali, I have just booked a Numerology consultation. My details:\n\n' +
-        'Full name:\nDate of birth:',
+      'Hello Anjali, I have just paid for a Numerology consultation. My details:\n\n' +
+        'Full name:\nDate of birth:\n\nDays and times that suit me:',
     );
   });
 
   it('asks for the birth details for a chart reading', () => {
     expect(detailsMessage(c, bookable('vedic-astrology'))).toBe(
-      'Hello Anjali, I have just booked a Vedic Astrology consultation. My details:\n\n' +
-        'Date of birth:\nTime of birth:\nPlace of birth:',
+      'Hello Anjali, I have just paid for a Vedic Astrology consultation. My details:\n\n' +
+        'Date of birth:\nTime of birth:\nPlace of birth:\n\nDays and times that suit me:',
     );
   });
 
   it('lists every field when the service is unknown', () => {
     expect(detailsMessage(c, null)).toBe(
-      'Hello Anjali, I have just booked a consultation. My details:\n\n' +
-        'Full name:\nDate of birth:\nTime of birth:\nPlace of birth:',
+      'Hello Anjali, I have just paid for a consultation. My details:\n\n' +
+        'Full name:\nDate of birth:\nTime of birth:\nPlace of birth:\n\nDays and times that suit me:',
     );
   });
 

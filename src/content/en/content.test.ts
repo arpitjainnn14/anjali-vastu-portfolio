@@ -68,10 +68,10 @@ describe('policy pages', () => {
     expect(text).toMatch(/not medical, legal or financial advice/);
   });
 
-  it('privacy covers the booking and payment services', () => {
+  it('privacy covers the payment service, and no longer names Cal ID', () => {
     const text = privacy.sections.map((s) => s.body).join(' ');
-    expect(text).toMatch(/Cal ID/);
     expect(text).toMatch(/Razorpay/);
+    expect(text).not.toMatch(/Cal ID/);
   });
 
   it('show the email address on the contact page', () => {

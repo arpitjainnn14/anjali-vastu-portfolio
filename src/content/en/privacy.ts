@@ -43,11 +43,11 @@ export const privacy = {
       heading: 'Who can see it',
       body:
         'Anjali. The form is delivered by Forminit, a form service that stores your ' +
-        'submission so she can read it. Bookings are handled by Cal ID, a scheduling ' +
-        'service, and payments by Razorpay, a payment gateway. When you send the contact ' +
+        'submission so she can read it. Payments are handled by Razorpay, a payment ' +
+        'gateway. When you send the contact ' +
         'form, a copy of what you wrote also goes to her phone through Telegram, a ' +
         'messaging app, so she sees it quickly. Each of them handles your details only ' +
-        'to do that job. TODO(forminit-cal-id-razorpay-privacy-links)',
+        'to do that job. TODO(forminit-razorpay-privacy-links)',
     },
     {
       heading: 'How long it is kept',

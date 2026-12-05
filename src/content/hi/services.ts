@@ -51,11 +51,12 @@ export const services: Service[] = [
       },
     ],
     liveFirstStep: {
-      title: 'समय बुक करें, या पहले मैसेज करें',
+      title: 'ऑनलाइन पेमेंट करें, या पहले मैसेज करें',
       body:
-        'वैदिक ज्योतिष या अंकशास्त्र का consultation आप ऑनलाइन बुक करके पेमेंट कर सकते हैं। ' +
-        'अगर आपको पक्का नहीं पता कि कौन-सा reading चाहिए, या आपको वास्तु में दिलचस्पी है, ' +
-        'तो अंजलि जी को WhatsApp पर मैसेज करें। वे सही विकल्प चुनने में मदद करेंगी।',
+        'वैदिक ज्योतिष या अंकशास्त्र के consultation का पेमेंट आप ऑनलाइन कर सकते हैं, फिर ' +
+        'समय अंजलि जी के साथ WhatsApp पर तय करें। अगर आपको पक्का नहीं पता कि कौन-सा ' +
+        'reading चाहिए, या आपको वास्तु में दिलचस्पी है, तो पहले उन्हें मैसेज करें। वे सही ' +
+        'विकल्प चुनने में मदद करेंगी।',
     },
     closing: 'शुरू करने के लिए तैयार हैं?',
     whatsappLabel: 'वैदिक ज्योतिष के बारे में WhatsApp पर पूछें',
@@ -74,7 +75,7 @@ export const services: Service[] = [
       'TODO(vedic-covers-4)',
     ],
     youWillNeed: 'जन्म की तारीख, समय और स्थान',
-    booking: { calSlug: 'vedic-astrology', fee: consultationFee },
+    booking: { fee: consultationFee },
   },
   {
     slug: 'numerology',
@@ -122,11 +123,11 @@ export const services: Service[] = [
       },
     ],
     liveFirstStep: {
-      title: 'समय बुक करें, या पहले मैसेज करें',
+      title: 'ऑनलाइन पेमेंट करें, या पहले मैसेज करें',
       body:
-        'अंकशास्त्र का consultation आप ऑनलाइन बुक करके पेमेंट कर सकते हैं। अगर आपको पक्का नहीं ' +
-        'पता कि अंकशास्त्र, ज्योतिष या वास्तु में से क्या चाहिए, तो अंजलि जी को WhatsApp पर ' +
-        'मैसेज करें। वे सही विकल्प चुनने में मदद करेंगी।',
+        'अंकशास्त्र के consultation का पेमेंट आप ऑनलाइन कर सकते हैं, फिर समय अंजलि जी के साथ ' +
+        'WhatsApp पर तय करें। अगर आपको पक्का नहीं पता कि अंकशास्त्र, ज्योतिष या वास्तु में से ' +
+        'क्या चाहिए, तो पहले उन्हें मैसेज करें। वे सही विकल्प चुनने में मदद करेंगी।',
     },
     closing: 'शुरू करने के लिए तैयार हैं?',
     whatsappLabel: 'अंकशास्त्र के बारे में WhatsApp पर पूछें',
@@ -145,7 +146,7 @@ export const services: Service[] = [
       'TODO(numerology-covers-4)',
     ],
     youWillNeed: 'पूरा नाम और जन्म की तारीख',
-    booking: { calSlug: 'numerology', fee: consultationFee },
+    booking: { fee: consultationFee },
   },
   {
     slug: 'vastu',
@@ -230,11 +231,11 @@ export const servicesSection = {
 } as const;
 
 export const bookFirstStepLive = {
-  title: 'समय बुक करें, या पहले मैसेज करें',
+  title: 'ऑनलाइन पेमेंट करें, या पहले मैसेज करें',
   body:
-    'कुंडली या अंकशास्त्र का consultation ऑनलाइन बुक करके पेमेंट किया जा सकता है। ' +
-    'वास्तु के लिए, या अगर आपको पक्का नहीं पता कि कौन-सा चाहिए, तो अंजलि जी को ' +
-    'WhatsApp पर मैसेज करें, वे सही वाला बता देंगी।',
+    'कुंडली या अंकशास्त्र के consultation का पेमेंट ऑनलाइन किया जा सकता है, और समय ' +
+    'अंजलि जी के साथ WhatsApp पर तय होता है। वास्तु के लिए, या अगर आपको पक्का नहीं पता ' +
+    'कि कौन-सा चाहिए, तो पहले उन्हें मैसेज करें, वे सही वाला बता देंगी।',
 } as const;
 
 /** DRAFTED, like the English. Anjali reads and corrects it before it ships. */

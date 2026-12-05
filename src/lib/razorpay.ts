@@ -3,9 +3,9 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 /**
  * Razorpay Standard Checkout, server side. A learning sandbox only.
  *
- * Real bookings are paid through Cal ID's Razorpay app (see
- * docs/superpowers/specs/2026-09-26-online-booking-design.md). This exists so
- * the order → checkout → signature flow Cal ID runs can be watched step by
+ * Real bookings are paid on Razorpay Payment Pages that the site links to
+ * (content/shared.ts `paymentPages`). This exists so the order → checkout →
+ * signature flow behind a Razorpay checkout can be watched step by
  * step on /pay-test. Nothing here knows about slots, so it must never take a
  * real payment: every entry point is switched off in production builds.
  *

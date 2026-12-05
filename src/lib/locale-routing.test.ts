@@ -45,7 +45,7 @@ describe('localePath', () => {
   it('leaves off-site, WhatsApp, mail and phone links alone', () => {
     for (const href of [
       'https://wa.me/910000000000?text=hi',
-      'https://cal.id/anjali/numerology',
+      'https://pages.razorpay.com/example',
       'mailto:someone@example.com',
       'tel:+910000000000',
     ]) {

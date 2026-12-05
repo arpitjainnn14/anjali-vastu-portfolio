@@ -33,7 +33,7 @@ export interface EditablePage { id: string; label: string; groups: EditableGroup
 export type PublishedText = Record<Locale, Record<string, string>>;
 
 /** Keys whose strings are code, not words: links, images, slugs, icons, a quote's language, the booking set-up. */
-const CODE_KEYS = new Set(['slug', 'icon', 'href', 'src', 'lang', 'calSlug', 'booking', 'fee']);
+const CODE_KEYS = new Set(['slug', 'icon', 'href', 'src', 'lang', 'booking', 'fee']);
 const CODE_VALUE = /^(https?:|mailto:|tel:|\/|#)|^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TODO = /^\s*TODO\(/;
 

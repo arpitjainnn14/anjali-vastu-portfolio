@@ -18,7 +18,7 @@
  *
  *   Kept in Latin letters
  *     Anjali Vastu & Astro Divine Solutions (the brand), WhatsApp, UPI, Ph.D.,
- *     Razorpay, Cal ID, Forminit, ₹2,151, the email address, and
+ *     Razorpay, Forminit, ₹2,151, the email address, and
  *     "consultation" (masculine: "आपका consultation", "consultation बुक हो
  *     गया"). Testimonial quotes, titles and names stay as the client wrote them.
  *

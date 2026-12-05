@@ -34,7 +34,7 @@ src/
     locale.ts           The locales, and the `Content` type both bundles must
                         satisfy (the English bundle's shape, strings widened).
     shared.ts           Facts that are the same in every language: brand,
-                        WhatsApp number, fee, Cal ID, geo, `hindiLive`.
+                        WhatsApp number, fee, Razorpay Payment Page links, geo, `hindiLive`.
     en/                 The English bundle, one module per area: site,
                         navigation, hero, services, booking, picker, about,
                         teaching, testimonials, faq, contact, privacy,

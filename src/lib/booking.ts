@@ -1,13 +1,12 @@
 import type { Content, Locale } from '@/content';
-import { cal } from '@/content/shared';
+import { paymentPages } from '@/content/shared';
 import { whatsappHref } from './whatsapp';
 import { localePath } from './locale-routing';
 
 /**
- * Which services are booked online, where their calendars live, and what a
- * service page offers as its main action.
- *
- * The one place a Cal ID URL is built, as lib/whatsapp.ts is for WhatsApp.
+ * Which services are paid for online, where their Razorpay Payment Pages
+ * are, and what a service page offers as its main action. The time is agreed
+ * afterwards on WhatsApp.
  */
 
 /**
@@ -29,16 +28,11 @@ export function bookableServices(c: Content): BookableService[] {
 }
 
 /**
- * The username/slug path the Cal embed expects. The username is a shared
- * fact (the same Cal ID account whichever language a visitor reads in).
+ * The service's Razorpay Payment Page (a shared fact: the same page whichever
+ * language a visitor reads in). null until it has been created.
  */
-export function calLink(service: BookableService): string {
-  return `${cal.username}/${service.booking.calSlug}`;
-}
-
-/** The service's public page on Cal ID. */
-export function calUrl(service: BookableService): string {
-  return `${cal.baseUrl}/${calLink(service)}`;
+export function paymentPageUrl(service: BookableService): string | null {
+  return (paymentPages as Record<string, string | null>)[service.slug] ?? null;
 }
 
 /** The site's own booking page for this service, in the visitor's language. */
@@ -115,7 +109,7 @@ export function detailsMessage(c: Content, service: BookableService | null): str
   const m = c.booking.detailsMessage;
   const opener = service ? m.openerFor(service.name) : m.opener;
   const lines = (service && m.lines[service.slug]) || m.combined;
-  return [opener, '', ...lines].join('\n');
+  return [opener, '', ...lines, '', m.timesLine].join('\n');
 }
 
 export function detailsHref(c: Content, service: BookableService | null): string {

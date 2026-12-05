@@ -31,17 +31,25 @@ export const booking = {
     vastuMessage: whatsappMessages.service('वास्तु'),
   },
   booked: {
-    metaTitle: 'पेमेंट मिल गया',
+    metaTitle: 'धन्यवाद',
     metaDescription: 'अंजलि जैन के साथ आपका consultation: अपनी जानकारी भेजें और समय तय करें।',
-    headingFor: (name: string) => `धन्यवाद। आपके ${name} consultation का पेमेंट हो गया है`,
+    headingFor: (name: string) => `धन्यवाद। अब आपका ${name} consultation`,
     body:
-      'Razorpay आपको ईमेल पर रसीद भेजता है। बस एक काम और: अपनी जानकारी और आपके लिए ' +
-      'सुविधाजनक दिन और समय अंजलि जी को WhatsApp पर भेजें, वे आपके साथ समय तय करेंगी।',
+      'बस एक काम और: अपनी जानकारी और आपके लिए सुविधाजनक दिन और समय अंजलि जी को ' +
+      'WhatsApp पर भेजें, वे आपके साथ समय तय करेंगी।',
     genericHeading: 'धन्यवाद',
     genericBody:
-      'अगर आपने अभी consultation का पेमेंट किया है, तो Razorpay आपको ईमेल पर रसीद भेजता है। ' +
-      'अपनी जानकारी और आपके लिए सुविधाजनक दिन और समय अंजलि जी को WhatsApp पर भेजें, ' +
-      'वे आपके साथ समय तय करेंगी।',
+      'अगर आपने अभी consultation का पेमेंट किया है, तो अपनी जानकारी और आपके लिए ' +
+      'सुविधाजनक दिन और समय अंजलि जी को WhatsApp पर भेजें, वे आपके साथ समय तय करेंगी।',
+    status: {
+      checking: 'Razorpay से आपका पेमेंट जाँचा जा रहा है…',
+      confirmed: (fee: string, id: string) => `पेमेंट पक्का हो गया: ${fee} · ${id}। Razorpay ने आपकी रसीद ईमेल कर दी है।`,
+      processing: (id: string) =>
+        `आपका पेमेंट (${id}) अभी बैंक में प्रोसेस हो रहा है। आमतौर पर कुछ मिनटों में पूरा हो जाता है; पूरा होने पर Razorpay आपको ईमेल करेगा।`,
+      refunded: (id: string) => `इस पेमेंट (${id}) का रिफ़ंड हो चुका है।`,
+      unconfirmed:
+        'इस पेज से हम पेमेंट की पुष्टि नहीं कर पाए। अगर आपके खाते से पैसे कटे हैं, तो ईमेल में आई Razorpay की रसीद रखें और अंजलि जी को मैसेज करें; कुछ भी नहीं खोएगा।',
+    },
     detailsCta: 'अपनी जानकारी WhatsApp पर भेजें',
   },
   /** The prefilled WhatsApp message from /booked. One field per line, left blank to fill in. */
@@ -54,5 +62,6 @@ export const booking = {
     } as Record<string, readonly string[]>,
     combined: ['पूरा नाम:', 'जन्म की तारीख:', 'जन्म का समय:', 'जन्म का स्थान:'],
     timesLine: 'मेरे लिए सुविधाजनक दिन और समय:',
+    paymentLine: (id: string) => `पेमेंट ID: ${id}`,
   },
 } as const;

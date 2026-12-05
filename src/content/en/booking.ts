@@ -49,17 +49,29 @@ export const booking = {
   },
   /** The /booked page Razorpay sends people to after paying. DRAFTED. */
   booked: {
-    metaTitle: 'Payment Received',
+    metaTitle: 'Thank You',
     metaDescription: 'Your consultation with Anjali Jain: send her your details and agree a time.',
-    headingFor: (name: string) => `Thank you. Your ${name} consultation is paid`,
+    headingFor: (name: string) => `Thank you. Next, your ${name} consultation`,
     body:
-      'Razorpay emails you a receipt. One more step: send Anjali your details on ' +
-      'WhatsApp, with the days and times that suit you, and she will fix the time with you.',
+      'One more step: send Anjali your details on WhatsApp, with the days and times ' +
+      'that suit you, and she will fix the time with you.',
     genericHeading: 'Thank you',
     genericBody:
-      'If you have just paid for a consultation, Razorpay emails you a receipt. Send ' +
-      'Anjali your details on WhatsApp, with the days and times that suit you, and she ' +
-      'will fix the time with you.',
+      'If you have just paid for a consultation, send Anjali your details on WhatsApp, ' +
+      'with the days and times that suit you, and she will fix the time with you.',
+    /**
+     * The line about the payment itself. Only `confirmed` says "paid", and only
+     * after Razorpay has confirmed it to our server (lib/payments.ts).
+     */
+    status: {
+      checking: 'Checking your payment with Razorpay…',
+      confirmed: (fee: string, id: string) => `Payment confirmed: ${fee} · ${id}. Razorpay has emailed your receipt.`,
+      processing: (id: string) =>
+        `Your payment (${id}) is still being processed by your bank. It usually completes within minutes; Razorpay emails you when it does.`,
+      refunded: (id: string) => `This payment (${id}) has been refunded.`,
+      unconfirmed:
+        'We could not confirm a payment from this page. If money left your account, keep the Razorpay receipt from your email and message Anjali; nothing is lost.',
+    },
     detailsCta: 'Send your details on WhatsApp',
   },
   /** The prefilled WhatsApp message from /booked. One field per line, left blank to fill in. */
@@ -73,5 +85,7 @@ export const booking = {
     combined: ['Full name:', 'Date of birth:', 'Time of birth:', 'Place of birth:'],
     /** The last line, after the details: when they are free. */
     timesLine: 'Days and times that suit me:',
+    /** First line of the details once the payment is confirmed, so Anjali can match it in Razorpay. */
+    paymentLine: (id: string) => `Payment ID: ${id}`,
   },
 } as const;

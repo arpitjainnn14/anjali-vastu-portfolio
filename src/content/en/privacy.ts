@@ -46,7 +46,9 @@ export const privacy = {
         'submission so she can read it. Payments are handled by Razorpay, a payment ' +
         'gateway. When you send the contact ' +
         'form, a copy of what you wrote also goes to her phone through Telegram, a ' +
-        'messaging app, so she sees it quickly. Each of them handles your details only ' +
+        'messaging app, so she sees it quickly. When you pay, the phone number, email ' +
+        'and payment ID you gave Razorpay reach her the same way, so she can match your ' +
+        'payment to your WhatsApp message. Each of them handles your details only ' +
         'to do that job. TODO(forminit-razorpay-privacy-links)',
     },
     {

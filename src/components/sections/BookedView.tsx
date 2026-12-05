@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import type { Content, Locale } from '@/content';
 import { Section, Container } from '@/components/ui/Section';
-import { ButtonLink } from '@/components/ui/Button';
-import { WhatsAppIcon } from '@/components/ui/Icons';
-import { bookedCopy, detailsHref, type BookableService } from '@/lib/booking';
+import { bookedCopy, type BookableService } from '@/lib/booking';
+import { BookedPayment } from './BookedPayment';
 import { pageMetadata } from '@/lib/metadata';
 
 /** Never indexed: a thank-you page, reached only from the Razorpay Payment Page. */
@@ -23,8 +22,8 @@ export function bookedMetadata(c: Content, locale: Locale, path: string): Metada
 /**
  * Where the Razorpay Payment Page sends a customer after paying. Its job is
  * the next step: the birth details and the times that suit them, to Anjali on
- * WhatsApp, where the time is agreed. The URL only chooses wording; nothing
- * here is proof of a payment (Anjali checks that in Razorpay).
+ * WhatsApp, where the time is agreed. The path only chooses wording; whether
+ * a payment went through is asked of Razorpay, by BookedPayment.
  */
 export function BookedView({ c, service }: { c: Content; service: BookableService | null }) {
   const copy = bookedCopy(c, service);
@@ -35,10 +34,7 @@ export function BookedView({ c, service }: { c: Content; service: BookableServic
         <div className="flex max-w-[640px] flex-col items-start gap-6">
           <h1 className="t-h1 m-0 text-ink">{copy.heading}</h1>
           <p className="t-lead m-0">{copy.body}</p>
-          <ButtonLink href={detailsHref(c, service)}>
-            <WhatsAppIcon size={19} />
-            {c.booking.booked.detailsCta}
-          </ButtonLink>
+          <BookedPayment serviceSlug={service?.slug ?? null} />
           <p className="t-body m-0">{c.booking.offerLine}</p>
         </div>
       </Container>

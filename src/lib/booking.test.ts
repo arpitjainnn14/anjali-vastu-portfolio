@@ -148,7 +148,7 @@ describe('serviceSteps', () => {
 
 describe('bookedCopy', () => {
   it('names the consultation when the service is known', () => {
-    expect(bookedCopy(c, bookable('numerology')).heading).toBe('Thank you. Your Numerology consultation is paid');
+    expect(bookedCopy(c, bookable('numerology')).heading).toBe('Thank you. Next, your Numerology consultation');
   });
 
   it('does not claim a booking when opened without one', () => {
@@ -178,6 +178,17 @@ describe('detailsMessage', () => {
       'Hello Anjali, I have just paid for a consultation. My details:\n\n' +
         'Full name:\nDate of birth:\nTime of birth:\nPlace of birth:\n\nDays and times that suit me:',
     );
+  });
+
+  it('puts a confirmed payment id first, so Anjali can match it in Razorpay', () => {
+    expect(detailsMessage(c, bookable('numerology'), 'pay_AAAAAAAAAAAAAA')).toBe(
+      'Hello Anjali, I have just paid for a Numerology consultation. My details:\n\n' +
+        'Payment ID: pay_AAAAAAAAAAAAAA\nFull name:\nDate of birth:\n\nDays and times that suit me:',
+    );
+  });
+
+  it('never says "paid" in the page heading: only a payment Razorpay confirms is called paid', () => {
+    for (const s of bookableServices(c)) expect(bookedCopy(c, s).heading).not.toMatch(/paid/i);
   });
 
   it('has a details list for every bookable service', () => {

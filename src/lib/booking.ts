@@ -104,14 +104,18 @@ export function bookedCopy(c: Content, service: BookableService | null): { headi
     : { heading: copy.genericHeading, body: copy.genericBody };
 }
 
-/** The WhatsApp message listing the details this consultation needs. */
-export function detailsMessage(c: Content, service: BookableService | null): string {
+/**
+ * The WhatsApp message listing the details this consultation needs. With a
+ * confirmed payment id, that goes first, so Anjali can match it in Razorpay.
+ */
+export function detailsMessage(c: Content, service: BookableService | null, paymentId?: string): string {
   const m = c.booking.detailsMessage;
   const opener = service ? m.openerFor(service.name) : m.opener;
   const lines = (service && m.lines[service.slug]) || m.combined;
-  return [opener, '', ...lines, '', m.timesLine].join('\n');
+  const payment = paymentId ? [m.paymentLine(paymentId)] : [];
+  return [opener, '', ...payment, ...lines, '', m.timesLine].join('\n');
 }
 
-export function detailsHref(c: Content, service: BookableService | null): string {
-  return whatsappHref(c, detailsMessage(c, service));
+export function detailsHref(c: Content, service: BookableService | null, paymentId?: string): string {
+  return whatsappHref(c, detailsMessage(c, service, paymentId));
 }

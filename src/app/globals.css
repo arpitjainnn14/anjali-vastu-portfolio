@@ -600,6 +600,15 @@ body {
 .ticker-track {
   animation: marquee 38s linear infinite;
 }
+/* The sun dotting the i in the logo; it turns faster while the logo is hovered. */
+.sun-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sky-turn 18s linear infinite;
+}
+.group:hover .sun-dot {
+  animation-duration: 3s;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .sky-spin,
@@ -611,6 +620,7 @@ body {
   .sun-glow,
   .moon-bob,
   .needle,
+  .sun-dot,
   .ticker-track {
     animation: none;
   }

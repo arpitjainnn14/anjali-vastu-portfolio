@@ -143,10 +143,10 @@ export function Hero({ c, locale }: { c: Content; locale: Locale }) {
 
       {/* Her credentials, as one line on a cobalt strip rather than a row of stat boxes. */}
       <div className="on-band relative z-10 mt-10 bg-band text-on-band md:mt-12">
-        <p className="enter mx-auto m-0 flex w-full max-w-[1440px] flex-wrap items-center gap-x-5 gap-y-2 px-6 py-5 font-display text-[17px] font-semibold md:px-20 md:py-7 md:text-[22px]" style={delay(0.9)}>
+        <p className="enter mx-auto m-0 flex w-full max-w-[1440px] flex-wrap items-center gap-x-4 gap-y-1.5 px-6 py-3.5 font-display text-[15px] font-semibold md:px-20 md:py-4 md:text-[18px]" style={delay(0.9)}>
           {hero.credentials.split(' · ').map((part, i) => (
-            <span key={part} className="inline-flex items-center gap-5">
-              {i > 0 && <Star size={14} className="text-marigold-light" />}
+            <span key={part} className="inline-flex items-center gap-4 whitespace-nowrap">
+              {i > 0 && <Star size={12} className="text-marigold-light" />}
               {part}
             </span>
           ))}

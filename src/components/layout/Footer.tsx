@@ -15,7 +15,7 @@ export function Footer({ c, locale }: { c: Content; locale: Locale }) {
     <footer className="on-band bg-band text-on-band-muted">
       <div className="mx-auto max-w-[1440px] px-6 md:px-20">
         {/* A sign-off line, set large, before the practical columns. */}
-        <div className="flex flex-wrap items-end justify-between gap-6 border-b border-band-line py-10 md:gap-10 md:py-24">
+        <div className="flex flex-wrap items-end justify-between gap-6 border-b border-band-line py-8 md:gap-10 md:py-14">
           <p className="m-0 max-w-[20ch] font-display text-[32px] font-extrabold leading-[1] tracking-[-0.035em] text-on-band md:text-[60px]">
             {footer.signoff}
           </p>
@@ -27,7 +27,7 @@ export function Footer({ c, locale }: { c: Content; locale: Locale }) {
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-9 md:grid-cols-[minmax(0,5fr)_repeat(3,minmax(0,2fr))] md:gap-12 md:py-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-8 md:grid-cols-[minmax(0,5fr)_repeat(3,minmax(0,2fr))] md:gap-12 md:py-12">
           <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
             <div className="flex items-center gap-3">
               <Wordmark className="text-[21px] text-on-band" subColor="text-on-band-muted" />

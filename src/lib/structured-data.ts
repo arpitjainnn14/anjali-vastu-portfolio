@@ -3,6 +3,7 @@ import { absoluteUrl, siteUrl } from './site-url';
 import type { Service } from './booking';
 import { localePath } from './locale-routing';
 import type { BlogPost } from './sitedesk';
+import { presentItems } from './todo';
 
 /**
  * JSON-LD for search engines and AI answer engines.
@@ -155,14 +156,14 @@ export function serviceBreadcrumb(c: Content, service: Service, locale: Locale) 
   };
 }
 
-/** The home page FAQ, word for word as it is shown, in the page's language. */
+/** The home page FAQ, word for word as it is shown (unanswered TODO items left out), in the page's language. */
 export function faqPage(c: Content, locale: Locale) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     inLanguage: inLanguageOf(locale),
     url: absoluteUrl(localePath(locale, '/')),
-    mainEntity: c.faq.items.map((item) => ({
+    mainEntity: presentItems(c.faq.items, ['q', 'a']).map((item) => ({
       '@type': 'Question',
       name: item.q,
       acceptedAnswer: { '@type': 'Answer', text: item.a },

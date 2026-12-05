@@ -56,6 +56,12 @@ describe('faqPage', () => {
     expect(faqPage(hi, 'hi').mainEntity[0].name).toBe(hi.faq.items[0].q);
     expect(faqPage(c, 'en')).toMatchObject({ inLanguage: 'en-IN', url: `${siteUrl}/` });
   });
+
+  it('leaves out a question whose answer is still a TODO, as the page does', () => {
+    const withTodo = { ...c, faq: { ...c.faq, items: [...c.faq.items, { q: 'Q?', a: 'TODO(x)' }] } } as typeof c;
+    const answers = faqPage(withTodo, 'en').mainEntity.map((q) => q.acceptedAnswer.text);
+    expect(answers.some((a) => a.startsWith('TODO('))).toBe(false);
+  });
 });
 
 describe('serviceBreadcrumb', () => {

@@ -60,6 +60,7 @@ describe('policy pages', () => {
     expect(text).toMatch(/cannot be cancelled/);
     expect(text).toMatch(/charged twice/);
     expect(text).toMatch(/reschedule once, at least 24 hours before/);
+    expect(text).toMatch(/cannot find a time that suits you both, you get a full refund/);
   });
 
   it('say what the fee covers', () => {

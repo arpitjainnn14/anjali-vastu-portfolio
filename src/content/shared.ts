@@ -53,9 +53,9 @@ export const paymentPages: Record<'vedic-astrology' | 'numerology', string | nul
 };
 
 /**
- * Off until the Razorpay Payment Pages above exist, a live payment has been
- * tested end to end, and the refund rule for "no time could be agreed" is
- * settled (policies.ts). While false: service pages show their WhatsApp
+ * Off until the Razorpay Payment Pages above exist and a live payment has
+ * been tested end to end. (The refund rule for "no time could be agreed" is
+ * settled: a full refund, policies.ts.) While false: service pages show their WhatsApp
  * buttons, nothing links to /book, and /book is noindex.
  */
 export const bookingLive: boolean = false;

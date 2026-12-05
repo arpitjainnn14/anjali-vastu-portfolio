@@ -98,7 +98,9 @@ export const refundPolicy = {
     },
     {
       heading: 'If no time suits you both',
-      body: 'TODO(no-time-agreed-refund: what happens to the fee if, after paying, the client and Anjali cannot agree a time — Anjali to decide)',
+      body: 
+        'If, after you pay, you and Anjali cannot find a time that suits you both, ' +
+        'you get a full refund.',
     },
     {
       heading: 'Rescheduling instead',

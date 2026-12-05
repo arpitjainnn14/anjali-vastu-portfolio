@@ -97,7 +97,9 @@ export const refundPolicy = {
     },
     {
       heading: 'अगर कोई समय दोनों के लिए ठीक न हो',
-      body: 'TODO(no-time-agreed-refund: what happens to the fee if, after paying, the client and Anjali cannot agree a time — Anjali to decide)',
+      body: 
+        'अगर पेमेंट के बाद आपके और अंजलि जी के लिए कोई ऐसा समय तय नहीं हो पाता जो दोनों ' +
+        'के लिए ठीक हो, तो आपको पूरा रिफ़ंड मिलता है।',
     },
     {
       heading: 'इसके बजाय समय बदलें',

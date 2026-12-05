@@ -42,5 +42,11 @@
     }
   ],
   /* Fingerprints of alerts already sent (src/lib/webhook-dedupe.ts), kept a week. The name is historical (it began with Cal ID's webhook); renaming means a new KV binding. Workers KV free tier. */
+  /*
+   * Which Razorpay key set the site uses (src/lib/payments.ts): "test" or "live".
+   * Both sets are Cloudflare secrets; this only picks one. Switch to "live" in
+   * the same change that sets bookingLive = true.
+   */
+  "vars": { "RAZORPAY_MODE": "test" },
   "kv_namespaces": [{ "binding": "CAL_DEDUPE", "id": "2e3ca9bd43b34a50b92b096418a30b28" }]
 }

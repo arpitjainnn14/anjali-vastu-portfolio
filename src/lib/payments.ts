@@ -15,9 +15,12 @@ import { firstDelivery, type DedupeStore } from './webhook-dedupe';
  *      delivered, and flagged when the same phone or email paid within a day,
  *      the usual sign of a double payment.
  *
- * Server-only: reads RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET and
- * RAZORPAY_WEBHOOK_SECRET (Cloudflare secrets in production, .dev.vars
- * locally). Never import it from a 'use client' file.
+ * Server-only. RAZORPAY_MODE (wrangler.jsonc `vars`) picks one key set:
+ *   live: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET
+ *   test: RAZORPAY_TEST_KEY_ID, RAZORPAY_TEST_KEY_SECRET, RAZORPAY_TEST_WEBHOOK_SECRET
+ * (Cloudflare secrets in production, .dev.vars locally). Only the chosen set
+ * is ever used, so in live mode a test payment is never confirmed and a
+ * test webhook is rejected. Never import this from a 'use client' file.
  */
 
 /** Razorpay payment ids: "pay_" and 14 letters or digits. Anything else is not looked up. */
@@ -64,11 +67,29 @@ export function assessPayment(payment: RazorpayPayment | null, expectedPaise: nu
 }
 
 export type PaymentKeys = { keyId: string; keySecret: string };
+export type PaymentMode = 'live' | 'test';
 
+/** Live unless RAZORPAY_MODE says exactly "test". */
+export function paymentMode(env: Record<string, string | undefined> = process.env): PaymentMode {
+  return env.RAZORPAY_MODE?.trim() === 'test' ? 'test' : 'live';
+}
+
+/**
+ * The API keys for the current mode. null when missing, or when the key id is
+ * from the other mode (rzp_test_ in live, rzp_live_ in test): a key in the
+ * wrong slot is refused rather than half-working.
+ */
 export function paymentKeys(env: Record<string, string | undefined> = process.env): PaymentKeys | null {
-  const keyId = env.RAZORPAY_KEY_ID;
-  const keySecret = env.RAZORPAY_KEY_SECRET;
-  return keyId && keySecret ? { keyId, keySecret } : null;
+  const mode = paymentMode(env);
+  const keyId = mode === 'test' ? env.RAZORPAY_TEST_KEY_ID : env.RAZORPAY_KEY_ID;
+  const keySecret = mode === 'test' ? env.RAZORPAY_TEST_KEY_SECRET : env.RAZORPAY_KEY_SECRET;
+  if (!keyId || !keySecret || !keyId.startsWith(`rzp_${mode}_`)) return null;
+  return { keyId, keySecret };
+}
+
+/** The webhook secret for the current mode. */
+export function webhookSecret(env: Record<string, string | undefined> = process.env): string | null {
+  return (paymentMode(env) === 'test' ? env.RAZORPAY_TEST_WEBHOOK_SECRET : env.RAZORPAY_WEBHOOK_SECRET) || null;
 }
 
 /**
@@ -148,8 +169,9 @@ function rupees(paise: number): string {
 }
 
 /** The Telegram message for a captured payment. Everything from Razorpay is escaped. */
-export function paymentAlert(payment: RazorpayPayment, earlier: string[]): string {
+export function paymentAlert(payment: RazorpayPayment, earlier: string[], mode: PaymentMode = 'live'): string {
   const lines = [`✅ <b>Payment received</b> · ${rupees(payment.amount ?? 0)}`];
+  if (mode === 'test') lines.unshift('🧪 <b>TEST MODE: not real money</b>');
   if (payment.contact) lines.push(`<b>Phone:</b> ${escapeHtml(payment.contact)}`);
   if (payment.email) lines.push(`<b>Email:</b> ${escapeHtml(payment.email)}`);
   lines.push(`<b>Payment ID:</b> ${escapeHtml(payment.id ?? '')}`);
@@ -182,8 +204,9 @@ export async function handlePaymentWebhook(input: {
   expectedPaise: number;
   store: DedupeStore | undefined;
   send: (text: string) => Promise<boolean>;
+  mode?: PaymentMode;
 }): Promise<WebhookResult> {
-  const { rawBody, signature, secret, expectedPaise, store, send } = input;
+  const { rawBody, signature, secret, expectedPaise, store, send, mode = 'live' } = input;
   if (!signature || !webhookSignatureMatches(secret, rawBody, signature)) return { status: 400, outcome: 'rejected' };
 
   let body: { event?: string; payload?: { payment?: { entity?: RazorpayPayment } } };
@@ -202,9 +225,9 @@ export async function handlePaymentWebhook(input: {
    * so a retry, a copy, or the same capture under another event id all land
    * here as duplicates.
    */
-  if (!(await firstDelivery(store, `razorpay-payment:${payment.id}`))) return { status: 200, outcome: 'duplicate' };
+  if (!(await firstDelivery(store, `razorpay-${mode}:${payment.id}`))) return { status: 200, outcome: 'duplicate' };
 
   const earlier = await earlierPaymentsBySamePayer(store, payment);
-  const sent = await send(paymentAlert(payment, earlier));
+  const sent = await send(paymentAlert(payment, earlier, mode));
   return { status: 200, outcome: sent ? 'alerted' : 'alert-failed' };
 }

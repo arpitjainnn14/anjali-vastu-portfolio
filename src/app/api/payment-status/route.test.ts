@@ -7,7 +7,8 @@ const razorpaySays = (payment: object, status = 200) =>
   vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(payment), { status })));
 
 beforeEach(() => {
-  vi.stubEnv('RAZORPAY_KEY_ID', 'rzp_test_route');
+  vi.stubEnv('RAZORPAY_MODE', '');
+  vi.stubEnv('RAZORPAY_KEY_ID', 'rzp_live_route');
   vi.stubEnv('RAZORPAY_KEY_SECRET', 'secret');
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });

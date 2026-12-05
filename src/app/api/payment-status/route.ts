@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { consultationFee } from '@/content/shared';
-import { PAYMENT_ID, assessPayment, fetchPayment, paymentKeys } from '@/lib/payments';
+import { PAYMENT_ID, assessPayment, fetchPayment, paymentKeys, paymentMode } from '@/lib/payments';
 
 /**
  * GET /api/payment-status?id=pay_… → what /booked may say about a payment.
@@ -21,7 +21,7 @@ export async function GET(request: Request) {
 
   const keys = paymentKeys();
   if (!keys) {
-    console.error('[payment-status] RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET are not set');
+    console.error(`[payment-status] no usable Razorpay keys for ${paymentMode()} mode`);
     return NextResponse.json({ state: 'unconfirmed' }, { headers: NO_STORE });
   }
 

@@ -6,6 +6,9 @@ import {
   fetchPayment,
   handlePaymentWebhook,
   paymentAlert,
+  paymentKeys,
+  paymentMode,
+  webhookSecret,
   type RazorpayPayment,
 } from './payments';
 import type { DedupeStore } from './webhook-dedupe';
@@ -231,5 +234,50 @@ describe('handlePaymentWebhook: idempotent, signed, never a false "paid"', () =>
   it('refuses a signed body that is not JSON', async () => {
     const r = await deliver('not json', memoryStore());
     expect([r.status, r.outcome]).toEqual([400, 'rejected']);
+  });
+});
+
+describe('test and live keys side by side: RAZORPAY_MODE picks one set', () => {
+  const env = {
+    RAZORPAY_KEY_ID: 'rzp_live_A',
+    RAZORPAY_KEY_SECRET: 'live-secret',
+    RAZORPAY_WEBHOOK_SECRET: 'live-hook',
+    RAZORPAY_TEST_KEY_ID: 'rzp_test_B',
+    RAZORPAY_TEST_KEY_SECRET: 'test-secret',
+    RAZORPAY_TEST_WEBHOOK_SECRET: 'test-hook',
+  };
+
+  it('is live unless the mode says exactly "test"', () => {
+    expect(paymentMode({})).toBe('live');
+    expect(paymentMode({ RAZORPAY_MODE: 'TEST' })).toBe('live');
+    expect(paymentMode({ RAZORPAY_MODE: ' test ' })).toBe('test');
+  });
+
+  it('uses only the live set in live mode', () => {
+    expect(paymentKeys(env)).toEqual({ keyId: 'rzp_live_A', keySecret: 'live-secret' });
+    expect(webhookSecret(env)).toBe('live-hook');
+  });
+
+  it('uses only the test set in test mode', () => {
+    const t = { ...env, RAZORPAY_MODE: 'test' };
+    expect(paymentKeys(t)).toEqual({ keyId: 'rzp_test_B', keySecret: 'test-secret' });
+    expect(webhookSecret(t)).toBe('test-hook');
+  });
+
+  it('refuses a key put in the wrong slot', () => {
+    expect(paymentKeys({ ...env, RAZORPAY_KEY_ID: 'rzp_test_X' })).toBeNull();
+    expect(paymentKeys({ ...env, RAZORPAY_MODE: 'test', RAZORPAY_TEST_KEY_ID: 'rzp_live_X' })).toBeNull();
+  });
+
+  it('marks a test-mode alert as not real money, and counts test and live apart', async () => {
+    expect(paymentAlert(captured(), [], 'test')).toMatch(/^🧪 <b>TEST MODE: not real money<\/b>/);
+    expect(paymentAlert(captured(), [])).not.toContain('TEST');
+    const store = memoryStore();
+    const send = vi.fn(async () => true);
+    const body = event(captured());
+    const deliverAs = (mode: 'test' | 'live') =>
+      handlePaymentWebhook({ rawBody: body, signature: sign(body), secret: SECRET, expectedPaise: FEE, store, send, mode });
+    expect((await deliverAs('test')).outcome).toBe('alerted');
+    expect((await deliverAs('live')).outcome).toBe('alerted');
   });
 });

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { Kundli } from './Kundli';
-import { LoShu, VastuCompass } from './SkyGraphics';
+import { LoShu } from './LoShu';
+import { VastuCompass } from './SkyGraphics';
 
 /**
  * The scenery behind each service on the services stage: the kundli

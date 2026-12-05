@@ -200,4 +200,12 @@ the graha ticker, the kundli, the Lo Shu square, the Vastu compass, the moon's
 phases as a divider, the turning sun behind the contact section, and her seal
 (`components/art/Seal.tsx`) — used three times only, where emphasis is needed.
 Each `Seal` needs a unique `id`, since its curved text hangs off path ids.
+The graphics keep moving where a visitor can see it: a marigold light steps
+round the nakshatra ring once a second, planets travel tilted orbits behind her
+portrait, the Lo Shu square lights each line that adds to 15, the Vastu needle
+swings and settles on north, a wave runs through the moons. Motion is CSS
+(`globals.css`, "The sky graphics") except the planets (SVG `animateMotion`,
+stopped by `PauseWhenReduced`) and the Lo Shu cycle (`art/LoShu.tsx`); all of
+it holds still under reduced motion. Keep new motion on these drawings, not on
+the words.
 Gradient washes are out too: the page is flat white, warm and cobalt.

@@ -525,24 +525,77 @@ body {
 
 /* ---------------------------------------------------------------------------
    The sky graphics (components/art/SkyWheel.tsx, SkyGraphics.tsx).
-   The wheel and the sun's rays turn about the middle of their 600-unit
-   viewBox, too slowly to watch; the orbit turns back the other way. The
-   graha ticker slides by exactly one of its two identical runs.
+   SVG transforms here are in viewBox units: the wheel and the contact sun
+   turn about the middle of their 600-unit viewBox, the hero sun about its
+   own centre. Twinkles, bobs and the compass needle use their own box.
    --------------------------------------------------------------------------- */
 
 @keyframes sky-turn {
   to { transform: rotate(360deg); }
 }
-@keyframes sky-turn-back {
-  to { transform: rotate(-360deg); }
-}
 .sky-spin {
   transform-origin: 300px 300px;
-  animation: sky-turn 160s linear infinite;
+  animation: sky-turn 90s linear infinite;
 }
-.sky-orbit {
+/* The light on the nakshatra ring: 27 stops, one a second. */
+.nak-step {
   transform-origin: 300px 300px;
-  animation: sky-turn-back 60s linear infinite;
+  animation: sky-turn 27s steps(27, end) infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(0.5); }
+}
+.twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+.sun-rays {
+  transform-origin: 505px 110px;
+  animation: sky-turn 24s linear infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(-6deg); }
+}
+.float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: float 6s ease-in-out infinite;
+}
+.sun-spin {
+  transform-origin: 300px 300px;
+  animation: sky-turn 40s linear infinite;
+}
+@keyframes sun-glow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.sun-glow {
+  transform-origin: 300px 300px;
+  animation: sun-glow 4s ease-in-out infinite;
+}
+/* A wave runs through the moon strip, new moon to full. */
+@keyframes moon-bob {
+  0%, 40%, 100% { transform: translateY(0); }
+  20% { transform: translateY(-12px); }
+}
+.moon-bob {
+  animation: moon-bob 3.2s ease-in-out infinite;
+}
+/* The Vastu needle swings, settles on north, rests, and swings again. */
+@keyframes needle {
+  0% { transform: rotate(-70deg); }
+  18% { transform: rotate(32deg); }
+  32% { transform: rotate(-16deg); }
+  44% { transform: rotate(7deg); }
+  54% { transform: rotate(-2deg); }
+  62%, 100% { transform: rotate(0deg); }
+}
+.needle {
+  transform-origin: 80px 80px;
+  animation: needle 7s ease-in-out infinite;
 }
 .ticker-track {
   animation: marquee 38s linear infinite;
@@ -550,8 +603,16 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .sky-spin,
-  .sky-orbit,
+  .nak-step,
+  .twinkle,
+  .sun-rays,
+  .float,
+  .sun-spin,
+  .sun-glow,
+  .moon-bob,
+  .needle,
   .ticker-track {
     animation: none;
   }
 }
+

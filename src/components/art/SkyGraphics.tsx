@@ -4,14 +4,18 @@ import { skyChart } from '@/content/shared';
  * The smaller graphics that run down the page, all drawn from the subject:
  *
  *   GrahaTicker   the nine grahas, running in a marigold band.
- *   LoShu         the Lo Shu square (every line adds to 15), for numerology.
- *   VastuCompass  the eight directions over a 3×3 plan, for Vastu.
- *   MoonPhases    the moon from Amavasya to Purnima, as a divider.
- *   SunRays       a turning sun, behind the closing call (coloured by currentColor).
- *   Crescent      a large crescent, behind the testimonials.
+ *   (LoShu, the numerology square, is in LoShu.tsx: it needs the browser.)
+ *   VastuCompass  the four directions over a 3×3 plan, for Vastu; the needle
+ *                 swings and settles on north.
+ *   MoonPhases    the moon from Amavasya to Purnima, as a divider; a wave
+ *                 runs through the moons.
+ *   SunRays       a turning, glowing sun behind the closing call (currentColor).
+ *   Crescent      a large floating crescent, behind the testimonials.
  *   Star          the four-point star the ticker uses as a separator.
  *
  * All decorative (aria-hidden); the words around them carry the meaning.
+ * The motion is CSS (globals.css, "The sky graphics") and stops under
+ * reduced motion.
  */
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -53,31 +57,6 @@ export function GrahaTicker({ className = '' }: { className?: string }) {
   );
 }
 
-/** The Lo Shu square. The 9 and the 1, the square's spine, are marigold; the 5 at the centre is white. */
-const LO_SHU = [4, 9, 2, 3, 5, 7, 8, 1, 6];
-
-export function LoShu({ className = '' }: { className?: string }) {
-  return (
-    <div aria-hidden="true" className={`grid grid-cols-3 gap-0.5 bg-cobalt p-2.5 ${className}`}>
-      {LO_SHU.map((n) => (
-        <span
-          key={n}
-          className={
-            'flex aspect-square items-center justify-center font-display text-[26px] font-extrabold leading-none ' +
-            (n === 9 || n === 1
-              ? 'bg-marigold text-ink'
-              : n === 5
-                ? 'bg-card text-ink'
-                : 'bg-cobalt text-on-band outline outline-1 outline-on-band')
-          }
-        >
-          {n}
-        </span>
-      ))}
-    </div>
-  );
-}
-
 export function VastuCompass({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 160 160" aria-hidden="true" className={className}>
@@ -88,7 +67,11 @@ export function VastuCompass({ className = '' }: { className?: string }) {
       </g>
       {/* The Brahmasthan, the open centre of the plan. */}
       <rect x="60" y="60" width="40" height="40" fill="var(--color-marigold)" />
-      <path d="M80 26L86 44H74Z" fill="var(--color-cobalt)" />
+      <g className="needle">
+        <path d="M80 30L88 80H72Z" fill="var(--color-cobalt)" />
+        <path d="M80 130L88 80H72Z" fill="var(--color-ink)" />
+        <circle cx="80" cy="80" r="4" fill="var(--color-card)" />
+      </g>
       <g fill="var(--color-ink)" fontFamily="var(--font-display)" fontWeight="800" fontSize="13" textAnchor="middle">
         <text x="80" y="14">N</text>
         <text x="80" y="156">S</text>
@@ -116,18 +99,20 @@ export function MoonPhases({ className = '' }: { className?: string }) {
     <div aria-hidden="true" className={className}>
       <svg viewBox="0 0 1176 120" className="block h-auto w-full">
         <line x1="40" y1="60" x2="1136" y2="60" stroke="var(--color-ink)" strokeWidth="1.5" />
-        {MOONS.map(({ cx, lit, d }) =>
-          lit === 0 ? (
-            <circle key={cx} cx={cx} cy="60" r={R} fill="var(--color-ink)" />
-          ) : lit === 1 ? (
-            <circle key={cx} cx={cx} cy="60" r={R} fill="var(--color-marigold)" stroke="var(--color-ink)" strokeWidth="2" />
-          ) : (
-            <g key={cx}>
-              <circle cx={cx} cy="60" r={R} fill="var(--color-card)" stroke="var(--color-ink)" strokeWidth="2" />
-              <path d={d} fill="var(--color-marigold)" stroke="var(--color-ink)" strokeWidth="2" />
-            </g>
-          ),
-        )}
+        {MOONS.map(({ cx, lit, d }, k) => (
+          <g key={cx} className="moon-bob" style={{ animationDelay: `${k * 0.16}s` }}>
+            {lit === 0 ? (
+              <circle cx={cx} cy="60" r={R} fill="var(--color-ink)" />
+            ) : lit === 1 ? (
+              <circle cx={cx} cy="60" r={R} fill="var(--color-marigold)" stroke="var(--color-ink)" strokeWidth="2" />
+            ) : (
+              <>
+                <circle cx={cx} cy="60" r={R} fill="var(--color-card)" stroke="var(--color-ink)" strokeWidth="2" />
+                <path d={d} fill="var(--color-marigold)" stroke="var(--color-ink)" strokeWidth="2" />
+              </>
+            )}
+          </g>
+        ))}
       </svg>
       <div className="mt-2 flex justify-between font-deva text-[17px] text-ink md:text-[20px]">
         <span>{skyChart.moon.start}</span>
@@ -149,12 +134,12 @@ const RAYS = Array.from({ length: 36 }, (_, i) => {
 export function SunRays({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 600 600" aria-hidden="true" className={className}>
-      <g className="sky-spin" stroke="currentColor" strokeWidth="3" opacity="0.8">
+      <g className="sun-spin" stroke="currentColor" strokeWidth="3" opacity="0.8">
         {RAYS.map((ray, i) => (
           <line key={i} {...ray} />
         ))}
       </g>
-      <circle cx="300" cy="300" r="140" fill="currentColor" />
+      <circle className="sun-glow" cx="300" cy="300" r="140" fill="currentColor" />
     </svg>
   );
 }
@@ -162,7 +147,7 @@ export function SunRays({ className = '' }: { className?: string }) {
 export function Crescent({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 400 400" aria-hidden="true" className={className}>
-      <path d="M300 40a170 170 0 1 0 0 320a140 140 0 1 1 0-320z" fill="var(--color-marigold-soft)" />
+      <path className="float" d="M300 40a170 170 0 1 0 0 320a140 140 0 1 1 0-320z" fill="var(--color-marigold-soft)" />
     </svg>
   );
 }

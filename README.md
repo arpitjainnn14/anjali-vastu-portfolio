@@ -197,9 +197,9 @@ corners, 2px ink rules and a marigold offset block behind framed things (the
 service cards, the portrait); and graphics drawn from the subject itself, in
 `components/art/`: the sky wheel around her portrait (27 nakshatras, 12 houses),
 the graha ticker, the kundli, the Lo Shu square, the Vastu compass, the moon's
-phases as a divider, the turning sun behind the contact section, and her seal
-(`components/art/Seal.tsx`) — used three times only, where emphasis is needed.
-Each `Seal` needs a unique `id`, since its curved text hangs off path ids.
+phases as a divider, and the turning sun behind the contact section. The logo
+is her name with a small sun dotting the i (`ui/Wordmark`, `art/SunDot`); the
+old round seal was dropped in Dec 2026 so there is one mark, not two.
 The graphics keep moving where a visitor can see it: a marigold light steps
 round the nakshatra ring once a second, planets travel tilted orbits behind her
 portrait, the Lo Shu square lights each line that adds to 15, the Vastu needle

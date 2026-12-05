@@ -36,7 +36,7 @@ const MOVE_FROM = 3;
 const MIN_CARDS_PER_PASS = 6;
 
 /** Seconds per card: slow enough to read a headline as it passes. */
-const SECONDS_PER_CARD = 10;
+const SECONDS_PER_CARD = 13;
 
 function paragraphsOf(t: Testimonial) {
   return t.quote.split('\n\n').filter(Boolean);
@@ -59,8 +59,8 @@ function quoteLang(t: Testimonial, locale: Locale): Locale | undefined {
 }
 
 /*
- * Fraunces has no Devanagari glyphs, so Hindi is set in Tiro Devanagari, a
- * serif cut to sit beside it, with more leading for the matras.
+ * The display face has no Devanagari glyphs, so Hindi is set in Tiro
+ * Devanagari, with more leading for the matras.
  */
 function quoteType(t: Testimonial, size: 'card' | 'dialog') {
   if (t.lang === 'hi') {
@@ -287,7 +287,6 @@ export function TestimonialsRail({
         <div
           data-quote-rail
           className="marquee relative mt-10 md:mt-12"
-          data-scroll-boost
           data-paused={paused || openIndex !== null ? 'true' : 'false'}
         >
           <div className="marquee-viewport overflow-hidden py-2">
@@ -315,12 +314,12 @@ export function TestimonialsRail({
           <div
             aria-hidden="true"
             className="marquee-fade pointer-events-none absolute inset-y-0 left-0 hidden w-[140px] lg:block"
-            style={{ background: 'linear-gradient(to right, #1D1812 0%, rgba(29,24,18,0) 100%)' }}
+            style={{ background: 'linear-gradient(to right, var(--color-band), transparent)' }}
           />
           <div
             aria-hidden="true"
             className="marquee-fade pointer-events-none absolute inset-y-0 right-0 hidden w-[140px] lg:block"
-            style={{ background: 'linear-gradient(to left, #1D1812 0%, rgba(29,24,18,0) 100%)' }}
+            style={{ background: 'linear-gradient(to left, var(--color-band), transparent)' }}
           />
 
         </div>

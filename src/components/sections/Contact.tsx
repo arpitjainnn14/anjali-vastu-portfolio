@@ -2,7 +2,6 @@ import type { Content } from '@/content';
 import { whatsappHref } from '@/lib/whatsapp';
 import { Section, Container, Accented } from '@/components/ui/Section';
 import { SunRays } from '@/components/art/SkyGraphics';
-import { Seal } from '@/components/art/Seal';
 import { WhatsAppIcon } from '@/components/ui/Icons';
 import { ButtonLink } from '@/components/ui/Button';
 import { ContactForm } from '@/components/sections/ContactForm';
@@ -105,7 +104,6 @@ export function Contact({
                   <h2 className="t-h3 m-0 text-ink">{contactSection.page.answeredBy.heading}</h2>
                   <p className="t-small m-0 max-w-[44ch]">{contactSection.page.answeredBy.body}</p>
                 </div>
-                <Seal id="contact" seal={c.seal} size={96} className="hidden self-start sm:block" />
               </div>
             )}
           </div>

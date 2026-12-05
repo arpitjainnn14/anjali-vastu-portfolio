@@ -5,7 +5,7 @@ import { brand, brandLines, practisingSince, geo, shortBrand } from '../shared';
 export const site = {
   /**
    * The business the site is branded as. `name` below stays the practitioner:
-   * copy about her, the seal and the Person in the structured data use it.
+   * copy about her and the Person in the structured data use it.
    */
   brand,
   /** After every page title in search results (the layout's title template). */
@@ -46,18 +46,6 @@ export const site = {
   replyWithin: 'within 24 hours',
   /** Ends a sentence the page builds from parts (a form message's heading). */
   fullStop: '.',
-} as const;
-
-/**
- * The seal: her stamp, the way a practitioner inks a chart she has read.
- * Devanagari around the top, place and year around the bottom, name inside.
- */
-export const seal = {
-  arcTop: 'ज्योतिष · अंकशास्त्र · वास्तु',
-  arcBottom: 'PALWAL · SINCE 2017',
-  name: ['अंजलि', 'जैन'],
-  /** Screen readers get the plain-English meaning, not the ornament. */
-  alt: 'Seal of Astrologer Anjali Jain, Palwal, practising since 2017',
 } as const;
 
 /** The same in every language: defined once in shared.ts. */

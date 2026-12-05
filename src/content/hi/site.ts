@@ -33,14 +33,6 @@ export const site = {
   fullStop: '।',
 } as const;
 
-/** The seal is the same stamp in both languages; only the screen-reader text is translated. */
-export const seal = {
-  arcTop: 'ज्योतिष · अंकशास्त्र · वास्तु',
-  arcBottom: 'PALWAL · SINCE 2017',
-  name: ['अंजलि', 'जैन'],
-  alt: 'ज्योतिषी अंजलि जैन की मुहर, पलवल, 2017 से प्रैक्टिस में',
-} as const;
-
 export { contact } from '../shared';
 
 /** Prefilled WhatsApp openers. Short and natural, as a person would type them. */

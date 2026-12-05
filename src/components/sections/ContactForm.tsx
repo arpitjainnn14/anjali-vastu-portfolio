@@ -13,7 +13,6 @@ import {
   Honeypot,
 } from '@/components/ui/Field';
 import { AlertIcon, ArrowRightIcon } from '@/components/ui/Icons';
-import { Seal } from '@/components/art/Seal';
 import { Button } from '@/components/ui/Button';
 import {
   validate,
@@ -109,7 +108,6 @@ export function ContactForm() {
         role="status"
         className="flex flex-col items-start gap-4 border-t-2 border-ink pt-6 md:pt-8"
       >
-        <Seal id="sent" seal={c.seal} size={92} />
         <span className="t-h3 text-ink">{form.states.success.heading}</span>
         <span className="t-body max-w-[42ch]">{form.states.success.body}</span>
         <a

@@ -37,7 +37,7 @@
  *
  *   Hindi words
  *     Vedic astrology → वैदिक ज्योतिष     astrology → ज्योतिष
- *     astrologer → ज्योतिषी               numerology → अंकशास्त्र (as on the seal)
+ *     astrologer → ज्योतिषी               numerology → अंकशास्त्र
  *     numerologist → अंकशास्त्री           Vastu → वास्तु
  *     birth chart / chart reading → कुंडली / कुंडली देखना
  *     dasha → दशा     ascendant → लग्न     remedy → उपाय     yantra → यंत्र
@@ -54,7 +54,7 @@
  *   सेवाएँ, जाएँ, पाँच.
  */
 
-import { site, seal, contact, whatsappMessages } from './site';
+import { site, contact, whatsappMessages } from './site';
 import { nav, footer, notFound } from './navigation';
 import { hero } from './hero';
 import {
@@ -79,7 +79,6 @@ import type { Content } from '../locale';
 
 export const hi: Content = {
   site,
-  seal,
   contact,
   whatsappMessages,
   nav,

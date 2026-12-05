@@ -1,8 +1,6 @@
-import { Fragment } from 'react';
 import Image from 'next/image';
 import type { Content } from '@/content';
 import { Section, Container, Accented } from '@/components/ui/Section';
-import { Seal } from '@/components/art/Seal';
 import { presentAll } from '@/lib/todo';
 
 /**
@@ -18,8 +16,6 @@ export function About({ c, heading = 'h2' }: { c: Content; heading?: 'h1' | 'h2'
   const { about } = c;
   const Heading = heading;
   const refusals = presentAll(about.willNotDo.items);
-  /* The phone seal sits before the closing paragraph; -1 when there is no room. */
-  const sealAfter = about.paragraphs.length - 2;
 
   return (
     <Section id="about">
@@ -54,31 +50,15 @@ export function About({ c, heading = 'h2' }: { c: Content; heading?: 'h1' | 'h2'
 
             <div className="flex flex-col gap-5" data-reveal-item>
               {about.paragraphs.map((paragraph, i) => (
-                <Fragment key={i}>
-                  <p className={`m-0 max-w-[60ch] ${i === 0 ? 't-open text-ink md:text-body' : 't-body'}`}>
-                    {paragraph}
-                  </p>
-                  {i === sealAfter && (
-                    <Seal id="about-phone" seal={c.seal} size={76} className="my-1 self-end md:hidden" />
-                  )}
-                </Fragment>
+                <p key={i} className={`m-0 max-w-[60ch] ${i === 0 ? 't-open text-ink md:text-body' : 't-body'}`}>
+                  {paragraph}
+                </p>
               ))}
             </div>
 
-            {/*
-              Her seal closes the story, the way she would stamp a chart she
-              had read. It carries the emphasis the old bar-and-pull-quote did.
-
-              On a phone it moves up, between the second and third paragraphs,
-              where it breaks the longest run of text on the site. The two
-              instances are mutually exclusive by breakpoint — never both in
-              the same layout — and each needs its own id, since the curved
-              text hangs off path ids.
-            */}
-            <div className="flex flex-wrap items-center justify-between gap-6 pt-1" data-reveal-item>
-              <p className="t-small m-0 max-w-[46ch] pl-5 text-muted md:pl-0">{about.facts.join(' · ')}</p>
-              <Seal id="about" seal={c.seal} size={104} className="-mt-1 hidden md:block" />
-            </div>
+            <p className="t-small m-0 max-w-[46ch] pt-1 text-muted" data-reveal-item>
+              {about.facts.join(' · ')}
+            </p>
 
             {refusals.length > 0 && (
               <div className="flex flex-col gap-3 border border-line-strong bg-card px-6 py-6" data-reveal-item>

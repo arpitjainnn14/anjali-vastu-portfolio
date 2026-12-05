@@ -1,6 +1,6 @@
 /** The English content bundle: every string an English-reading visitor sees. */
 
-import { site, seal, contact, whatsappMessages } from './site';
+import { site, contact, whatsappMessages } from './site';
 import { nav, footer, notFound } from './navigation';
 import { hero } from './hero';
 import {
@@ -24,7 +24,6 @@ import { blog } from './blog';
 
 export const en = {
   site,
-  seal,
   contact,
   whatsappMessages,
   nav,

@@ -1,6 +1,5 @@
 import type { Content, Locale } from '@/content';
 import { Wordmark } from '@/components/ui/Wordmark';
-import { Seal } from '@/components/art/Seal';
 import { SmartLink } from '@/components/ui/SmartLink';
 import { liveLinks } from '@/lib/sections';
 import { localePath } from '@/lib/locale-routing';
@@ -19,12 +18,6 @@ export function Footer({ c, locale }: { c: Content; locale: Locale }) {
           <p className="m-0 max-w-[20ch] font-display text-[32px] font-extrabold leading-[1] tracking-[-0.035em] text-on-band md:text-[60px]">
             {footer.signoff}
           </p>
-          <Seal
-            id="footer"
-            seal={c.seal}
-            size={116}
-            className="h-[84px] w-[84px] text-marigold-light md:h-[116px] md:w-[116px]"
-          />
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-8 md:grid-cols-[minmax(0,5fr)_repeat(3,minmax(0,2fr))] md:gap-12 md:py-12">

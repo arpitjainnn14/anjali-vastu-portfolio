@@ -29,8 +29,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
  *   [data-ease-open]      a <details> eases open and shut instead of jumping.
  *   [data-band]           the testimonials band: the page turns cobalt into it from
  *                         white and it widens to the screen edges as it arrives.
- *   [data-scroll-boost]   the testimonial rail drifts faster while the page
- *                         is being scrolled, then settles back.
  *
  * Reveals are played, never scrubbed: scrubbed opacity makes body copy fade
  * back out when you scroll up. Scrubbed effects are kept to scenery and to
@@ -233,11 +231,12 @@ function easeOpen(): () => void {
 }
 
 /**
- * The testimonials band darkens in from the section above and widens to the
- * edges; its rail runs faster while the page scrolls.
+ * The testimonials band turns cobalt in from the section above and widens to
+ * the edges. (Its rail used to speed up while the page scrolled; that made the
+ * cards unreadable, so the rail keeps its own steady pace.)
  */
 function band(): () => void {
-  const offs = gsap.utils.toArray<HTMLElement>('[data-band]').map((band) => {
+  gsap.utils.toArray<HTMLElement>('[data-band]').forEach((band) => {
     const above = band.previousElementSibling;
     const from = above ? getComputedStyle(above).backgroundColor : '';
     const arrive = { trigger: band, start: 'top 95%', end: 'top 30%', scrub: 0.5 };
@@ -249,29 +248,8 @@ function band(): () => void {
       { clipPath: 'inset(0 5% round 0px)' },
       { clipPath: 'inset(0 0% round 0px)', ease: 'none', scrollTrigger: arrive },
     );
-
-    const drift = band.querySelector('[data-scroll-boost] .marquee-track')?.getAnimations()[0];
-    if (!drift) return () => {};
-    let boost = 1;
-    ScrollTrigger.create({
-      trigger: band,
-      start: 'top bottom',
-      end: 'bottom top',
-      onUpdate: (self) => {
-        boost = Math.min(6, Math.max(boost, 1 + Math.abs(self.getVelocity()) / 300));
-      },
-    });
-    const settle = () => {
-      boost += (1 - boost) * 0.06;
-      drift.playbackRate = boost;
-    };
-    gsap.ticker.add(settle);
-    return () => {
-      gsap.ticker.remove(settle);
-      drift.playbackRate = 1;
-    };
   });
-  return () => offs.forEach((off) => off());
+  return () => {};
 }
 
 /**

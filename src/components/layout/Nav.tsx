@@ -7,7 +7,7 @@ import { useContent } from '@/components/locale/LocaleProvider';
 import { whatsappHref } from '@/lib/whatsapp';
 import { WhatsAppIcon } from '@/components/ui/Icons';
 import { Wordmark } from '@/components/ui/Wordmark';
-import { KundliMark } from '@/components/art/Kundli';
+import { LogoMark } from '@/components/art/LogoMark';
 import { liveLinks } from '@/lib/sections';
 import { ButtonLink } from '@/components/ui/Button';
 import { LanguageToggle } from '@/components/locale/LanguageToggle';
@@ -124,8 +124,8 @@ export function Nav() {
         />
         <div className="relative mx-auto flex h-16 max-w-[1440px] items-center justify-between px-6 md:h-20 md:px-20">
           <Link href={home} className="group flex min-h-11 items-center gap-3 no-underline md:min-h-0">
-            <KundliMark size={22} className="text-cobalt transition-transform duration-500 group-hover:rotate-90" />
-            <Wordmark className="text-[17px] tracking-[-0.01em] text-ink md:text-[19px]" />
+            <LogoMark size={40} className="transition-transform duration-500 group-hover:rotate-90 md:h-11 md:w-11" />
+            <Wordmark className="text-[17px] text-ink md:text-[19px]" />
           </Link>
 
           {/* Desktop */}
@@ -181,7 +181,7 @@ export function Nav() {
                 onClick={() => setOpen(false)}
                 className="flex min-h-11 items-center gap-3 no-underline"
               >
-                <KundliMark size={22} className="text-cobalt" />
+                <LogoMark size={40} />
                 <Wordmark className="text-[17px] text-ink" />
               </Link>
               <button

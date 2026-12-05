@@ -1,6 +1,6 @@
 import type { Content, Locale } from '@/content';
 import { Wordmark } from '@/components/ui/Wordmark';
-import { KundliMark } from '@/components/art/Kundli';
+import { LogoMark } from '@/components/art/LogoMark';
 import { Seal } from '@/components/art/Seal';
 import { SmartLink } from '@/components/ui/SmartLink';
 import { liveLinks } from '@/lib/sections';
@@ -31,8 +31,8 @@ export function Footer({ c, locale }: { c: Content; locale: Locale }) {
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-9 md:grid-cols-[minmax(0,5fr)_repeat(3,minmax(0,2fr))] md:gap-12 md:py-16">
           <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
             <div className="flex items-center gap-3">
-              <KundliMark size={22} className="shrink-0 text-marigold-light" />
-              <Wordmark className="text-[21px] text-on-band" />
+              <LogoMark size={48} onBand />
+              <Wordmark className="text-[21px] text-on-band" subColor="text-on-band-muted" />
             </div>
             <p className="m-0 t-small text-on-band">{footer.practitioner}</p>
             <p className="m-0 max-w-[36ch] t-small">{footer.blurb}</p>

@@ -42,7 +42,9 @@ export const faq = {
     },
     {
       q: 'How long is a consultation?',
-      a: 'TODO(consultation-length: how long a chart or numerology consultation usually runs)',
+      a:
+        'There is no fixed length. Anjali does not watch the clock: she stays with your ' +
+        'problem until it is properly answered, and she does not rush to wrap things up.',
     },
     {
       q: 'How soon will she reply?',

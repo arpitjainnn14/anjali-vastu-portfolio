@@ -127,7 +127,8 @@ html:lang(hi) {
     line-height: 1.58;
   }
   @media (min-width: 768px) {
-    .t-display { font-size: clamp(64px, 7.2vw, 104px); }
+    /* svh: on a short laptop the hero's buttons must stay on the first screen. */
+    .t-display { font-size: clamp(56px, min(7.2vw, 11svh), 104px); }
     .t-h1 { font-size: 72px; }
     .t-h2 { font-size: 64px; }
     .t-h3 { font-size: 30px; }
@@ -151,6 +152,13 @@ html:lang(hi) {
     padding: 0 0.12em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+    /* Behind the rest of the heading, or the block paints over the tails of
+       g, j, p and y in the line above. The heading isolates it (below). */
+    position: relative;
+    z-index: -1;
+  }
+  :has(> .accent) {
+    isolation: isolate;
   }
   /* On the cobalt band it keeps ink on marigold, which reads there as well. */
   .on-band .accent {
@@ -273,6 +281,11 @@ body {
      underline — at 0.08em the mask cropped the stroke off the hero. */
   padding-bottom: 0.24em;
   margin-bottom: -0.24em;
+  position: relative;
+}
+/* The first line stays above the second, whose accent block would cut its descenders. */
+.line-mask:first-child {
+  z-index: 1;
 }
 .line-mask > span {
   display: inline-block;

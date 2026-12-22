@@ -35,8 +35,8 @@ export function ServiceScene({ icon }: { icon: string }) {
       <div className="absolute inset-0">
         <Image src={photo} alt="" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-band/30" />
-        {/* The service's drawing, pinned to the photograph like a label: above the card on phones, bottom left on desktop. */}
-        <div className="absolute left-5 top-[84px] w-[132px] md:w-[170px] lg:bottom-10 lg:left-10 lg:top-auto lg:w-[200px]">
+        {/* The service's drawing, pinned to the photograph like a label: above the card on phones, bottom left on desktop. Hidden on short phones, where the card would cover it. */}
+        <div className="absolute left-5 top-[84px] w-[132px] max-lg:[@media(max-height:700px)]:hidden md:w-[170px] lg:bottom-10 lg:left-10 lg:top-auto lg:w-[200px]">
           {icon === 'grid' ? <LoShu /> : <VastuCompass className="block h-auto w-full" />}
         </div>
       </div>

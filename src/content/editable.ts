@@ -73,6 +73,7 @@ const NAMES: Record<string, string> = {
   meta: 'Search result', title: 'Title', description: 'Description', metaDescription: 'Search result description',
   q: 'Question', a: 'Answer', items: 'Item', paragraphs: 'Paragraph', cta: 'Button', primaryCta: 'Main button',
   secondaryCta: 'Second button', label: 'Label', body: 'Text', heading: 'Heading', lead: 'Intro',
+  summary: 'Description on the home page', summaryShort: 'Description on phones (keep to two sentences)',
   standfirst: 'Line above the heading', proof: 'Quote under the buttons', willNotDo: 'What she will not do',
   headingLine1: 'Heading, first line', headingLine2Before: 'Heading, second line before the highlighted word',
   headingAccent: 'Heading, highlighted word', headingAfter: 'Heading, after the highlighted word',

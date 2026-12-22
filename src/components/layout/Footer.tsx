@@ -10,8 +10,9 @@ const FOOTER_LINK =
 export function Footer({ c, locale }: { c: Content; locale: Locale }) {
   const { footer } = c;
 
+  /* Phones: the bottom padding is room for the pinned WhatsApp bar. */
   return (
-    <footer className="on-band bg-band text-on-band-muted">
+    <footer className="on-band bg-band pb-20 text-on-band-muted lg:pb-0">
       <div className="mx-auto max-w-[1440px] px-6 md:px-20">
         {/* A sign-off line, set large, before the practical columns. */}
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-band-line py-8 md:gap-10 md:py-14">

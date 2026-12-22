@@ -26,7 +26,7 @@ import { ButtonLink } from '@/components/ui/Button';
  * desktop). The wheel has no element ids, so rendering it twice is safe.
  *
  * On scroll (Motion.tsx) the wheel turns as the page leaves it
- * (`data-turn`) and the text column drifts up and fades (`data-drift-out`).
+ * (`data-turn`) and the text column drifts up (`data-drift-out`).
  *
  * Under it, her credentials run as one line on a cobalt strip, separated by
  * the ticker's star rather than boxed.
@@ -69,7 +69,7 @@ export function Hero({ c, locale }: { c: Content; locale: Locale }) {
   const after = accent + WORD_STEP;
 
   return (
-    <section id="top" data-hides-sticky className="relative overflow-hidden pt-20 md:pt-28">
+    <section id="top" className="relative overflow-hidden pt-20 md:pt-28">
       <div className="relative z-10 mx-auto grid w-full max-w-[1440px] gap-10 px-6 md:px-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:items-center lg:gap-16">
         <div className="flex flex-col gap-6 md:gap-8" data-drift-out>
           <p className="t-small enter order-1 m-0 text-muted lg:order-none">{hero.standfirst}</p>
@@ -95,8 +95,9 @@ export function Hero({ c, locale }: { c: Content; locale: Locale }) {
             </span>
           </h1>
 
-          {/* Phone-only wheel, under the headline. */}
-          <div className="order-3 w-full max-w-[340px] self-center py-2 lg:hidden" data-turn>
+          {/* Phone-only wheel, under the headline. It shrinks on short screens (an iPhone with Safari's bars
+              showing has ~660px), so the WhatsApp button under it stays on the first screen. */}
+          <div className="order-3 w-full max-w-[clamp(200px,calc(100svh-444px),340px)] self-center py-2 lg:hidden" data-turn>
             <WheelWithPortrait c={c} />
           </div>
 
@@ -104,7 +105,7 @@ export function Hero({ c, locale }: { c: Content; locale: Locale }) {
             {hero.lead}
           </p>
 
-          <div className="enter order-4 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 lg:order-none" style={delay(0.6)}>
+          <div data-hides-sticky className="enter order-4 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 lg:order-none" style={delay(0.6)}>
             <ButtonLink href={whatsappHref(c)}>
               <WhatsAppIcon size={19} />
               {hero.primaryCta.label}

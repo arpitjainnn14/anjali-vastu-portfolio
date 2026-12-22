@@ -36,7 +36,7 @@ export function HomePage({ c, locale }: { c: Content; locale: Locale }) {
       <Services c={c} locale={locale} />
       <About c={c} />
       <Testimonials c={c} />
-      <div className="mx-auto w-full max-w-[1440px] px-6 pt-14 md:px-20 md:pt-24">
+      <div className="mx-auto w-full max-w-[1440px] px-6 py-14 md:px-20 md:pb-16 md:pt-24">
         <MoonPhases />
       </div>
       <Teaching c={c} />

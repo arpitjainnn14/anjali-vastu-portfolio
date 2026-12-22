@@ -11,6 +11,8 @@ export type Service = {
   question: string;
   /** The home page list: the longer description under the name. */
   summary: string;
+  /** The same, on phones: complete in two sentences, never cut off. */
+  summaryShort: string;
   /** The service page's h1. */
   heading: string;
   /** The service page's opening paragraph. */
@@ -49,6 +51,7 @@ export const services: Service[] = [
       'positions, and checks which dasha period you are in. Then she explains in ' +
       'simple language what this phase is likely to bring and when you might see ' +
       'changes. Each reading is built around the specific question you came with.',
+    summaryShort: 'She studies your birth chart and the dasha period you are in, then explains in simple words what this phase is likely to bring.',
     heading: 'Vedic Astrology Consultation with Anjali',
     intro:
       'Vedic astrology is about looking at your birth chart through the lens of the ' +
@@ -123,6 +126,7 @@ export const services: Service[] = [
       'holding you back? Anjali goes through your name and date of birth number by ' +
       'number and tells you clearly what they suggest. If a name correction would be ' +
       'useful, she will recommend it. If it is not worth changing, she will tell you that too.',
+    summaryShort: 'She goes through your name and date of birth number by number, and tells you plainly whether a name correction is worth it.',
     heading: 'Numerology Consultation with Anjali',
     intro:
       'Numerology looks at the numbers hidden in your name and date of birth. Anjali ' +
@@ -197,6 +201,7 @@ export const services: Service[] = [
       'who live or work there in mind. Vastu for homes and Vastu for shops are ' +
       'offered as complete packages: one fee, with site visits as needed until the ' +
       'building work is finished. Message her on WhatsApp for full details.',
+    summaryShort: 'She looks at direction, layout and placement. One fee, with site visits as needed until the building work is finished.',
     heading: 'Vastu Consultation with Anjali',
     intro:
       'Vastu looks at how direction, layout and placement affect the way a space ' +

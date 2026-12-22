@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import type { Content, Locale } from '@/content';
 import { Section, Container, SectionHeader } from '@/components/ui/Section';
-import { serviceIcons, type ServiceIconKey, ArrowRightIcon } from '@/components/ui/Icons';
+import { serviceIcons, type ServiceIconKey, ArrowRightIcon, WhatsAppIcon } from '@/components/ui/Icons';
 import { ServiceScene } from '@/components/art/ServiceScenes';
+import { ButtonLink } from '@/components/ui/Button';
+import { whatsappHref } from '@/lib/whatsapp';
 import { serviceFeeLine } from '@/lib/booking';
 import { localePath } from '@/lib/locale-routing';
 
@@ -16,10 +18,11 @@ import { localePath } from '@/lib/locale-routing';
  *
  * The stacking is plain CSS sticky, so it works without JavaScript or under
  * reduced motion; `[data-stack]` in Motion.tsx adds the panel's entrance, the
- * card hand-off and the scene cross-fade. The whole card is the link.
+ * card hand-off and the scene cross-fade. The whole card links to the service's
+ * page; its WhatsApp button sits above that link.
  */
 export function Services({ c, locale }: { c: Content; locale: Locale }) {
-  const { services, servicesSection, picker } = c;
+  const { services, servicesSection, picker, contactSection } = c;
 
   return (
     /*
@@ -62,17 +65,16 @@ export function Services({ c, locale }: { c: Content; locale: Locale }) {
                 key={service.slug}
                 data-stack-slot
                 className={
-                  /* Phones: the card sits low, clear of the pinned WhatsApp button. */
-                  'pointer-events-none sticky top-0 flex h-svh items-end justify-center px-6 pb-24 md:px-12 md:pb-16 ' +
-                  'lg:items-start lg:justify-end lg:pb-0 lg:pr-[clamp(40px,7vw,120px)] lg:pt-[max(112px,calc(50svh-260px))]'
+                  /* Phones: the card sits low. Its own WhatsApp button hides the pinned one. */
+                  'pointer-events-none sticky top-0 flex h-svh items-end justify-center px-6 pb-10 md:px-12 md:pb-16 ' +
+                  'lg:items-start lg:justify-end lg:pb-0 lg:pr-[clamp(40px,7vw,120px)] lg:pt-[max(96px,calc(50svh-300px))]'
                 }
               >
-                <Link
-                  href={localePath(locale, `/services/${service.slug}`)}
+                <div
                   className={
-                    'group pointer-events-auto relative flex w-full max-w-[460px] flex-col gap-3 border-2 border-ink bg-card p-5 no-underline ' +
+                    'group pointer-events-auto relative flex w-full max-w-[460px] flex-col gap-3 border-2 border-ink bg-card p-5 ' +
                     'shadow-[10px_10px_0_0_var(--color-marigold)] transition-colors duration-300 pointer-fine:hover:bg-warm ' +
-                    'md:gap-4 md:p-8 lg:gap-5 lg:p-10'
+                    'md:gap-4 md:p-8 lg:max-w-[520px]'
                   }
                   data-stack-card
                 >
@@ -84,19 +86,35 @@ export function Services({ c, locale }: { c: Content; locale: Locale }) {
                   </div>
 
                   <div className="flex flex-1 flex-col gap-3">
-                    <p className="t-body m-0 line-clamp-3 text-body md:line-clamp-none">{service.summary}</p>
+                    <p className="t-body m-0 text-body md:hidden">{service.summaryShort}</p>
+                    <p className="t-body m-0 hidden text-body md:block">{service.summary}</p>
                     <p className="t-small m-0 text-muted">
                       <span className="font-semibold text-ink">{servicesSection.needLabel}:</span>{' '}
                       {servicesSection.needLine(service.youWillNeed)}
                       <span aria-hidden="true" className="px-2">·</span>
                       {serviceFeeLine(c, service)}
                     </p>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-1 text-[15.5px] font-semibold text-cobalt">
-                      {service.detailLinkLabel}
-                      <ArrowRightIcon size={15} className="nudge" />
-                    </span>
+                    <div className="mt-auto flex flex-col gap-2 pt-1">
+                      <ButtonLink
+                        href={whatsappHref(c, c.whatsappMessages.service(service.name))}
+                        block
+                        className="relative z-10"
+                        data-hides-sticky
+                      >
+                        <WhatsAppIcon size={19} />
+                        {contactSection.whatsappCta}
+                      </ButtonLink>
+                      {/* The ::after stretches the link over the whole card. */}
+                      <Link
+                        href={localePath(locale, `/services/${service.slug}`)}
+                        className="inline-flex min-h-11 items-center gap-2 self-start text-[15.5px] font-semibold text-cobalt no-underline after:absolute after:inset-0"
+                      >
+                        {service.detailLinkLabel}
+                        <ArrowRightIcon size={15} className="nudge" />
+                      </Link>
+                    </div>
                   </div>
-                </Link>
+                </div>
               </li>
             );
           })}

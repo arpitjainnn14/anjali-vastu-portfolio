@@ -20,7 +20,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
  *                         The cards scroll natively (CSS sticky), so the page
  *                         never takes over the wheel.
  *   [data-turn]           the hero kundli turns and shrinks as it scrolls away.
- *   [data-drift-out]      the hero text drifts up and fades as it scrolls away.
+ *   [data-drift-out]      the hero text drifts up as it scrolls away. No fade: on
+ *                         phones the WhatsApp button is still on screen then.
  *   h1/h2 .accent         the marigold highlight sweeps in behind the word
  *                         when the heading enters (not the hero's).
  *   [data-unveil]         a portrait frame opens from the bottom, the photo
@@ -129,7 +130,6 @@ function hero() {
   gsap.utils.toArray<HTMLElement>('[data-drift-out]').forEach((el) => {
     gsap.to(el, {
       y: -90,
-      opacity: 0.2,
       ease: 'none',
       scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: 0.8 },
     });
@@ -334,7 +334,8 @@ function stage(stack: HTMLElement, motion: boolean): () => void {
     );
     const scene = scenes[i + 1];
     if (scene) {
-      gsap.fromTo(scene, { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { ...handOff, end: 'top 30%' } });
+      /* A short cross-fade: over a long one, two drawings sit on top of each other and neither can be read. */
+      gsap.fromTo(scene, { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { ...handOff, start: 'top 60%', end: 'top 40%' } });
       gsap.fromTo(scene.firstElementChild, { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: handOff });
     }
   });
